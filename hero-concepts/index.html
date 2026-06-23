@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Social Set · hero concepts · editorial v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --linen: #F6F1E6;
+      --paper: #FAF6EC;
+      --cream: #F2EBDB;
+      --ink: #1A1814;
+      --ink-soft: #3A352D;
+      --warm: #B8967A;
+      --warm-soft: #C9AC93;
+      --moss: #4A5847;
+      --hairline: rgba(26,24,20,0.16);
+      --hairline-soft: rgba(26,24,20,0.08);
+      --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      --serif-2: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+      --grotesk: 'Inter Tight', system-ui, sans-serif;
+      --gutter: clamp(24px, 4vw, 72px);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--grotesk);
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Paper texture — very light, without grain-overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.18;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
+    }
+
+    /* Concept label — fixed variant marker */
+    .concept-label {
+      position: fixed;
+      top: 18px; left: 18px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-radius: 999px;
+    }
+    .concept-nav {
+      position: fixed;
+      top: 18px; right: 18px;
+      z-index: 100;
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .concept-nav a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      transition: background 0.2s, color 0.2s;
+    }
+    .concept-nav a.active,
+    .concept-nav a:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* ============================================================
+       CONCEPT A — Sarkis pure-editorial
+       Left text column, right — photo tile with a caption
+    ============================================================ */
+    .concept-a {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--paper);
+      padding: 90px var(--gutter) 60px;
+      position: relative;
+    }
+    .concept-a .a-frame {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .concept-a .a-top {
+      display: flex; justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 60px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .concept-a .a-top .a-mark {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--ink);
+    }
+    .concept-a .a-top .a-mark em {
+      font-style: italic;
+      color: var(--warm);
+    }
+    .concept-a .a-top .a-meta {
+      display: flex; gap: 28px;
+    }
+    .concept-a .a-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+    .concept-a .a-text .a-issue {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 36px;
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .concept-a .a-text .a-issue::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--warm);
+    }
+    .concept-a .a-text h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(56px, 7.4vw, 128px);
+      line-height: 0.92;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+    .concept-a .a-text h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm);
+    }
+    .concept-a .a-text h1 .br { display: block; }
+    .concept-a .a-text .a-stand {
+      max-width: 36ch;
+      font-family: var(--grotesk);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 48px;
+    }
+    .concept-a .a-text .a-cta-row {
+      display: flex; align-items: center; gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+    .concept-a .a-text .a-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
+      transition: gap 0.25s ease;
+    }
+    .concept-a .a-text .a-cta:hover { gap: 22px; }
+    .concept-a .a-text .a-cta .arrow {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0;
+      transform: translateY(-2px);
+    }
+    .concept-a .a-text .a-aside {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .concept-a .a-photo {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .concept-a .a-photo img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      filter: contrast(1.04) saturate(0.95);
+    }
+    .concept-a .a-caption {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: baseline;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline-soft);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .concept-a .a-caption em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       CONCEPT B — Cereal-style: full-bleed photo + slim meta strip
+    ============================================================ */
+    .concept-b {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--paper);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+    }
+    .concept-b .b-photo {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .concept-b .b-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: contrast(1.02) saturate(0.92);
+    }
+    .concept-b .b-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.12) 0%, transparent 25%, transparent 55%, rgba(0,0,0,0.5) 100%);
+      pointer-events: none;
+    }
+    .concept-b .b-eyebrow {
+      position: absolute;
+      top: 80px; left: var(--gutter);
+      z-index: 3;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(246,241,230,0.92);
+      display: inline-flex; align-items: center; gap: 14px;
+    }
+    .concept-b .b-eyebrow::before {
+      content: '';
+      width: 36px; height: 1px;
+      background: rgba(246,241,230,0.55);
+    }
+    .concept-b .b-title {
+      position: absolute;
+      left: var(--gutter); right: var(--gutter);
+      bottom: 80px;
+      z-index: 3;
+      color: var(--paper);
+      max-width: 18ch;
+    }
+    .concept-b .b-title h1 {
+      font-family: var(--serif-2);
+      font-weight: 300;
+      font-size: clamp(60px, 9vw, 160px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .concept-b .b-title h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-soft);
+    }
+    .concept-b .b-title h1 .br { display: block; }
+    .concept-b .b-title .b-stand {
+      font-family: var(--grotesk);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 38ch;
+      color: rgba(246,241,230,0.88);
+    }
+    .concept-b .b-side {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      z-index: 3;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: rgba(246,241,230,0.6);
+    }
+    .concept-b .b-strip {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: clamp(20px, 3vw, 56px);
+      align-items: center;
+      padding: 26px var(--gutter);
+      background: var(--paper);
+      border-top: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .concept-b .b-strip .b-brand {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink);
+    }
+    .concept-b .b-strip .b-date {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--ink);
+      font-variant-numeric: lining-nums;
+    }
+    .concept-b .b-strip .b-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 22px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .concept-b .b-strip .b-cta:hover { background: var(--warm); color: var(--ink); }
+    .concept-b .b-strip .b-cta .arrow { font-size: 12px; transform: translateY(-1px); }
+    .concept-b .b-strip .b-loc {
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .concept-b .b-strip .b-loc::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 999px;
+      background: var(--warm);
+    }
+
+    /* ============================================================
+       CONCEPT C — The Gentlewoman asymmetric, italic mix
+    ============================================================ */
+    .concept-c {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--cream);
+      padding: 90px var(--gutter) 60px;
+      position: relative;
+    }
+    .concept-c .c-frame { max-width: 1380px; margin: 0 auto; }
+    .concept-c .c-top {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: baseline;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 56px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .concept-c .c-top .c-brand {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.005em;
+      text-transform: none;
+      color: var(--ink);
+    }
+    .concept-c .c-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: clamp(40px, 5vw, 80px);
+      align-items: end;
+    }
+    .concept-c .c-text {
+      padding-bottom: 40px;
+    }
+    .concept-c .c-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 78px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--warm);
+      margin-bottom: 36px;
+      font-variant-numeric: lining-nums;
+    }
+    .concept-c .c-text h1 {
+      font-family: var(--serif-2);
+      font-weight: 300;
+      font-size: clamp(64px, 9vw, 148px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 44px;
+    }
+    .concept-c .c-text h1 .it {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-soft);
+    }
+    .concept-c .c-text h1 .warm {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm);
+    }
+    .concept-c .c-text h1 .br { display: block; }
+    .concept-c .c-text h1 .small {
+      display: block;
+      font-size: 0.34em;
+      letter-spacing: 0.04em;
+      font-family: var(--mono);
+      font-style: normal;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-top: 18px;
+    }
+    .concept-c .c-stand {
+      max-width: 40ch;
+      font-family: var(--grotesk);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-bottom: 36px;
+    }
+    .concept-c .c-cta-row {
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap;
+    }
+    .concept-c .c-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 16px 26px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .concept-c .c-cta:hover { background: var(--warm); color: var(--ink); }
+    .concept-c .c-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--ink-soft);
+    }
+    .concept-c .c-secondary:hover { color: var(--warm); border-color: var(--warm); }
+
+    .concept-c .c-figure {
+      position: relative;
+    }
+    .concept-c .c-photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .concept-c .c-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 70% 30%;
+      filter: contrast(1.05) saturate(0.9);
+    }
+    .concept-c .c-cap {
+      position: absolute;
+      bottom: -8px;
+      right: -12px;
+      transform: translateY(100%);
+      padding-top: 14px;
+      max-width: 22ch;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+    .concept-c .c-cap::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40px; height: 1px;
+      background: var(--warm);
+    }
+    .concept-c .c-cap .cap-meta {
+      display: block;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 8px;
+    }
+    .concept-c .c-bottom {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; gap: 24px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .concept-c .c-bottom em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       INTRO / FOOTER
+    ============================================================ */
+    .intro {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 90px var(--gutter) 30px;
+      text-align: left;
+    }
+    .intro .i-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 24px;
+    }
+    .intro h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(40px, 5.4vw, 72px);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .intro h1 em { font-style: italic; color: var(--warm); }
+    .intro p {
+      font-family: var(--grotesk);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 56ch;
+    }
+    .intro .i-list {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+    }
+    .intro .i-list .i-item {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .intro .i-list .i-item strong {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.005em;
+      color: var(--ink);
+      text-transform: none;
+      margin-bottom: 6px;
+    }
+
+    .endnote {
+      padding: 60px var(--gutter) 90px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .endnote em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       Responsive
+    ============================================================ */
+    @media (max-width: 900px) {
+      .concept-label, .concept-nav { font-size: 9px; padding: 5px 10px; }
+      .concept-nav a { padding: 6px 9px; }
+
+      .concept-a { padding: 70px var(--gutter) 50px; }
+      .concept-a .a-grid { grid-template-columns: 1fr; gap: 44px; }
+      .concept-a .a-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .concept-a .a-top .a-meta { gap: 18px; }
+      .concept-a .a-text h1 { font-size: clamp(44px, 12vw, 72px); }
+
+      .concept-b .b-eyebrow { top: 70px; font-size: 9.5px; letter-spacing: 0.26em; }
+      .concept-b .b-title { bottom: 60px; }
+      .concept-b .b-title h1 { font-size: clamp(48px, 12vw, 84px); }
+      .concept-b .b-title .b-stand { font-size: 14.5px; }
+      .concept-b .b-side { display: none; }
+      .concept-b .b-strip { grid-template-columns: 1fr; gap: 14px; padding: 22px var(--gutter); }
+      .concept-b .b-strip .b-brand { font-size: 18px; }
+      .concept-b .b-strip .b-date { font-size: 17px; }
+
+      .concept-c { padding: 70px var(--gutter) 50px; }
+      .concept-c .c-top { grid-template-columns: 1fr; gap: 10px; padding-bottom: 16px; margin-bottom: 36px; }
+      .concept-c .c-grid { grid-template-columns: 1fr; gap: 36px; }
+      .concept-c .c-text { padding-bottom: 0; }
+      .concept-c .c-num { font-size: 54px; margin-bottom: 22px; }
+      .concept-c .c-text h1 { font-size: clamp(48px, 13vw, 80px); }
+      .concept-c .c-cap { position: static; transform: none; text-align: left; padding-top: 18px; }
+      .concept-c .c-cap::before { left: 0; right: auto; }
+
+      .intro .i-list { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="concept-label" href="#top">The Social Set · concepts v1</a>
+<nav class="concept-nav">
+  <a href="#a" class="active">A</a>
+  <a href="#b">B</a>
+  <a href="#c">C</a>
+</nav>
+
+<!-- INTRO -->
+<section class="intro" id="top">
+  <div class="i-tag">Hero concepts · editorial v1 · 2026.05.21</div>
+  <h1>Three takes on the <em>first screen</em> in a magazine layout.</h1>
+  <p>A thin serif display (Cormorant Garamond + Fraunces) for the headings, a soft paper palette, Cereal / Sarkis / The Gentlewoman grids. We are moving away from Oswald uppercase and the dark-green "military" sections toward an airy editorial style. Pick the closest option — we'll then carry it through the entire site.</p>
+  <div class="i-list">
+    <div class="i-item"><strong>A — Sarkis</strong>Two&#8209;column magazine grid. Text on the left, captioned photo tile on the right.</div>
+    <div class="i-item"><strong>B — Cereal</strong>Full&#8209;bleed photo on 80&nbsp;% of the screen, a thin meta&#8209;strip at the bottom.</div>
+    <div class="i-item"><strong>C — Gentlewoman</strong>60/40 asymmetry, italic-mix in the heading, a serif caption.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONCEPT A — Sarkis pure-editorial
+============================================================ -->
+<section class="concept-a" id="a">
+  <div class="a-frame">
+    <header class="a-top">
+      <div class="a-mark">The <em>Social</em> Set</div>
+      <div class="a-meta">
+        <span>№ 01 · Issue Summer 2026</span>
+        <span>Tennis Social Camp</span>
+        <span>Issyk-Kul</span>
+      </div>
+    </header>
+
+    <div class="a-grid">
+      <div class="a-text">
+        <div class="a-issue">Tennis Social Camp · Issue 01</div>
+        <h1>
+          Tennis that<br/>
+          happens <em>on the shore</em><br/>
+          of a mountain lake.
+        </h1>
+        <p class="a-stand">
+          Eight days at Kapriz Sport, Issyk-Kul. Skill-based groups of up to four people, twelve hours of training a week, led by Daniyar Duldaev and Pyotr Abramov. Visa-free from 5 CIS countries.
+        </p>
+        <div class="a-cta-row">
+          <a class="a-cta" href="https://tss-camp.netlify.app#lead">Get the program <span class="arrow">↗</span></a>
+          <div class="a-aside">18 — 26 July 2026<br/>14 spots by skill level</div>
+        </div>
+      </div>
+
+      <figure class="a-figure">
+        <div class="a-photo">
+          <img src="./assets/concept-b-hero.png" alt="Tennis court on the shore of Issyk-Kul, against the Tian Shan">
+        </div>
+        <figcaption class="a-caption">
+          <span>Pl. 01</span>
+          <em>On court · Kapriz Sport</em>
+          <span>Iss.K. 2026</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONCEPT B — Cereal full-bleed photo
+============================================================ -->
+<section class="concept-b" id="b">
+  <div class="b-photo">
+    <img src="./assets/concept-b-hero.png" alt="Tennis court on the shore of Issyk-Kul">
+  </div>
+
+  <div class="b-eyebrow">The Social Set · Issue 01 · Summer 2026</div>
+  <div class="b-side">Issyk-Kul · 42°38′ N · 77°05′ E</div>
+
+  <div class="b-title">
+    <h1>Tennis<br/><em>Social</em><br/>Camp</h1>
+    <p class="b-stand">
+      Eight days. Skill-based groups of up to four people. Kapriz Sport courts on the northern shore of the world's highest navigable lake.
+    </p>
+  </div>
+
+  <div class="b-strip">
+    <div class="b-brand">The Social Set</div>
+    <div class="b-loc">Issyk-Kul · Kapriz Sport · Northern shore</div>
+    <div class="b-date">18 — 26 / 07 / 2026</div>
+    <a class="b-cta" href="https://tss-camp.netlify.app#lead">Get the program <span class="arrow">↗</span></a>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONCEPT C — Gentlewoman asymmetric italic-mix
+============================================================ -->
+<section class="concept-c" id="c">
+  <div class="c-frame">
+    <header class="c-top">
+      <div class="c-brand">The <em style="font-style:italic;color:var(--warm)">Social</em> Set</div>
+      <div></div>
+      <div>№ 01 / Summer 2026 / Issyk-Kul</div>
+    </header>
+
+    <div class="c-grid">
+      <div class="c-text">
+        <div class="c-num">01</div>
+        <h1>
+          Eight days<br/>
+          <span class="warm">of tennis</span><br/>
+          <span class="it">on the shore</span><br/>
+          of the lake.
+          <span class="small">A summer camp on the lake · 18.07 — 26.07.2026</span>
+        </h1>
+        <p class="c-stand">
+          Skill-based groups of up to four people, twelve hours on court a week, morning warm-ups and evening stretching. Led by Daniyar Duldaev and Pyotr Abramov.
+        </p>
+        <div class="c-cta-row">
+          <a class="c-cta" href="https://tss-camp.netlify.app#lead">Get the program <span class="arrow">↗</span></a>
+          <a class="c-secondary" href="https://tss-camp.netlify.app#dates">Dates and spots <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <figure class="c-figure">
+        <div class="c-photo">
+          <img src="./assets/concept-b-hero.png" alt="Court against the Tian Shan">
+        </div>
+        <figcaption class="c-cap">
+          A court on the northern shore,<br/>a Tian Shan peak in frame.
+          <span class="cap-meta">Pl. 01 · Kapriz Sport · 2026</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="c-bottom">
+      <span>Kapriz Issyk-Kul Resort</span>
+      <em>Visa-free from 5 CIS countries</em>
+      <span>42°38′ N · 77°05′ E</span>
+    </div>
+  </div>
+</section>
+
+<!-- ENDNOTE -->
+<section class="endnote">
+  <em>The Social Set</em> · Tennis · Padel · Lake editions — concept set v1, 2026.05.21
+</section>
+
+<script>
+  // Highlight the active nav item
+  const links = document.querySelectorAll('.concept-nav a');
+  const map = { '#a': document.getElementById('a'), '#b': document.getElementById('b'), '#c': document.getElementById('c') };
+  function update() {
+    const y = window.scrollY + window.innerHeight * 0.4;
+    let active = '#a';
+    for (const [hash, el] of Object.entries(map)) {
+      if (el && el.offsetTop <= y) active = hash;
+    }
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === active));
+  }
+  document.addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+# systemd unit for auto-starting the server on a VPS/Timeweb.
+# Install:
+#   sudo cp deploy/tss-camp.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now tss-camp
+# Logs:    journalctl -u tss-camp -f
+# Restart: sudo systemctl restart tss-camp
+
+[Unit]
+Description=TSS Camp site (Node)
+After=network.target
+
+[Service]
+Type=simple
+# Path where the project is cloned/uploaded:
+WorkingDirectory=/opt/tss-camp
+# Environment variables are taken from a file (copy server/.env.example):
+EnvironmentFile=/opt/tss-camp/.env
+ExecStart=/usr/bin/node --import ./server/loader.mjs server/server.mjs
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+# Data must survive a redeploy — a directory outside the project:
+StateDirectory=tss-camp
+# If TSS_DATA_DIR=/var/lib/tss-camp/data — systemd will create /var/lib/tss-camp
+
+[Install]
+WantedBy=multi-user.target

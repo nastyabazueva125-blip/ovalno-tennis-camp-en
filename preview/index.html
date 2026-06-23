@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE5" />
+  <title>The Social Set · Tennis Camp · moodboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       BASE · "modern luxury" palette
+       forest #2E3F35 · sage #A8B8AD · linen #F4EFE5
+       court warm #CBB89B · lake #36546A · ink #0F1715
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gutter: clamp(20px, 4vw, 64px);
+      --forest: #2E3F35;
+      --forest-deep: #1E2A24;
+      --sage: #A8B8AD;
+      --linen: #F4EFE5;
+      --linen-warm: #EFE9DB;
+      --court-warm: #CBB89B;
+      --lake: #36546A;
+      --ink: #0F1715;
+      --cream: #FAF6EE;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--linen);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    nav.top {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px var(--gutter);
+      z-index: 1000;
+      mix-blend-mode: difference;
+      color: #ffffff;
+      pointer-events: none;
+    }
+    nav.top .brand {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    nav.top .links {
+      display: flex; gap: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      pointer-events: auto;
+    }
+    nav.top .links a { opacity: 0.7; transition: opacity 0.2s; }
+    nav.top .links a:hover { opacity: 1; }
+
+    .preview-banner {
+      position: fixed; top: 18px; right: var(--gutter);
+      z-index: 1100;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.08);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       INTRO
+    ============================================================ */
+    .intro {
+      min-height: 75vh;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 120px var(--gutter) 80px;
+      background: var(--linen);
+      border-bottom: 1px solid #e8e3d8;
+    }
+    .intro .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--forest);
+      margin-bottom: 32px;
+    }
+    .intro h1 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 200;
+      font-size: clamp(40px, 7vw, 96px);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+      margin-bottom: 32px;
+    }
+    .intro h1 em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .intro .desc {
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 64ch;
+      color: #3a3a36;
+      margin-bottom: 48px;
+    }
+    .intro .quick-nav {
+      display: flex; gap: 16px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .intro .quick-nav a {
+      padding: 12px 22px;
+      border: 1px solid rgba(46,63,53,0.25);
+      border-radius: 999px;
+      color: var(--forest);
+      transition: all 0.2s;
+    }
+    .intro .quick-nav a:hover {
+      border-color: var(--forest);
+      background: var(--forest);
+      color: var(--linen);
+    }
+
+    /* ============================================================
+       STRUCTURE — site skeleton
+    ============================================================ */
+    .structure {
+      padding: 100px 0 100px;
+      background: var(--cream);
+      border-bottom: 1px solid #e8e3d8;
+    }
+    .structure .str-head {
+      padding: 0 var(--gutter) 60px;
+      display: grid;
+      grid-template-columns: minmax(80px, 100px) 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .structure .str-head .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+    }
+    .structure .str-head h2 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      color: var(--ink);
+    }
+    .structure .str-head .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 12px;
+    }
+    .structure .str-intro {
+      padding: 0 var(--gutter) 60px;
+      grid-column: 2;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #3a3a36;
+    }
+    .structure .str-intro p { margin-left: calc(100px + 32px); max-width: 70ch; }
+
+    /* market-map — price scale */
+    .structure .market-map {
+      margin: 0 var(--gutter) 80px;
+      padding: 40px;
+      background: var(--linen);
+      border: 1px solid #e8e3d8;
+      border-radius: 12px;
+    }
+    .structure .market-map .map-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7a7268;
+      margin-bottom: 28px;
+    }
+    .structure .market-map .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .structure .market-map .band {
+      padding: 20px 18px;
+      border-radius: 8px;
+      background: var(--linen-warm);
+      border: 1px solid #ede7d8;
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 140px;
+    }
+    .structure .market-map .band.ours {
+      background: var(--forest);
+      color: var(--linen);
+      border-color: var(--forest);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(46,63,53,0.25);
+    }
+    .structure .market-map .band .b-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+    .structure .market-map .band.ours .b-label { opacity: 0.85; color: var(--sage); }
+    .structure .market-map .band .b-price {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .structure .market-map .band .b-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #6a6357;
+      margin-top: auto;
+    }
+    .structure .market-map .band.ours .b-note { color: rgba(244,239,229,0.7); }
+    .structure .market-map .price-note {
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      background: var(--linen-warm);
+      border: 1px dashed #c8bca0;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6a6357;
+      line-height: 1.55;
+    }
+    .structure .market-map .price-note strong {
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .structure .market-map .utp {
+      padding: 24px 28px;
+      background: var(--linen-warm);
+      border-left: 3px solid var(--forest);
+      border-radius: 6px;
+    }
+    .structure .market-map .utp .utp-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7a7268;
+      margin-bottom: 10px;
+    }
+    .structure .market-map .utp .utp-text {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 400;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 80ch;
+    }
+    .structure .market-map .utp .utp-text em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--forest);
+    }
+
+    /* 14 site blocks */
+    .structure .str-grid { padding: 0 var(--gutter); margin-bottom: 0; }
+    .structure .str-blocks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .structure .str-blocks li {
+      padding: 24px 22px;
+      background: var(--linen);
+      border: 1px solid #e8e3d8;
+      border-radius: 8px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .structure .str-blocks li:hover {
+      border-color: var(--forest);
+      transform: translateY(-2px);
+    }
+    .structure .str-blocks .b-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+    }
+    .structure .str-blocks .b-name {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .structure .str-blocks .b-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3a3a36;
+    }
+    .structure .str-blocks .b-why {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed #e0d8c5;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #6a6357;
+      font-style: italic;
+    }
+    .structure .str-blocks .b-why::before {
+      content: "why: ";
+      font-style: normal;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7a7268;
+      margin-right: 6px;
+    }
+
+    /* ============================================================
+       CONCEPT — moodboard, not site
+    ============================================================ */
+    .concept {
+      background: var(--linen);
+      color: var(--ink);
+      border-bottom: 1px solid #e8e3d8;
+    }
+    .concept .con-head {
+      padding: 100px var(--gutter) 60px;
+      display: grid;
+      grid-template-columns: minmax(80px, 100px) 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .concept .con-head .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+    }
+    .concept .con-head h2 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      font-size: clamp(40px, 6vw, 84px);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      text-transform: lowercase;
+      color: var(--ink);
+    }
+    .concept .con-head h2 em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--forest);
+    }
+    .concept .con-head .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 12px;
+    }
+    .concept .summary {
+      padding: 0 var(--gutter) 60px;
+      max-width: 80ch;
+      grid-column: 2;
+      font-size: 18px;
+      line-height: 1.65;
+      color: #3a3a36;
+      margin-left: calc(100px + 32px);
+    }
+    .concept .summary em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    /* HERO B — photo of a girl on the court, film + flash */
+    .hero-photo {
+      position: relative;
+      width: 100%;
+      min-height: 86svh;
+      max-height: 880px;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    @supports not (height: 100svh) {
+      .hero-photo { min-height: 86vh; }
+    }
+    .hero-photo .photo-bg {
+      position: absolute; inset: 0;
+      background-image: url('./assets/concept-b-hero.png');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+      animation: heroBreath 22s ease-in-out infinite;
+    }
+    @keyframes heroBreath {
+      0%, 100% { background-size: 104%; background-position: 50% 40%; }
+      50%      { background-size: 110%; background-position: 52% 38%; }
+    }
+    .hero-photo .photo-grade {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(15,23,21,0.15) 0%, transparent 30%, rgba(15,23,21,0.45) 100%),
+        linear-gradient(95deg, rgba(46,63,53,0.08) 0%, transparent 50%);
+      mix-blend-mode: multiply;
+      z-index: 2; pointer-events: none;
+    }
+    .hero-photo .vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.35) 100%);
+      z-index: 3; pointer-events: none;
+    }
+    .hero-photo .grain {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 2px 2px, 4px 4px;
+      background-position: 0 0, 1px 1px;
+      mix-blend-mode: overlay;
+      opacity: 0.45;
+      z-index: 4;
+      pointer-events: none;
+      animation: grainShift 1.6s steps(6) infinite;
+    }
+    @keyframes grainShift {
+      0%   { transform: translate(0, 0); }
+      20%  { transform: translate(-1px, 1px); }
+      40%  { transform: translate(1px, -1px); }
+      60%  { transform: translate(-1px, -1px); }
+      80%  { transform: translate(1px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+    .hero-photo .flash {
+      position: absolute;
+      top: 8%; right: 8%;
+      width: 35%; height: 35%;
+      background: radial-gradient(circle at 50% 50%, rgba(244,239,229,0.5) 0%, rgba(244,239,229,0.0) 60%);
+      mix-blend-mode: screen;
+      z-index: 3;
+      animation: flashPulse 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes flashPulse {
+      0%, 90%, 100% { opacity: 0.25; }
+      94% { opacity: 1; }
+      96% { opacity: 0.45; }
+    }
+    .hero-photo .fake-nav {
+      position: absolute; top: 28px; left: var(--gutter); right: var(--gutter);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+      z-index: 10;
+    }
+    .hero-photo .fake-nav .brand {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      font-size: 22px;
+    }
+    .hero-photo .fake-nav .right { display: flex; gap: 26px; }
+    .hero-photo .frame-marks { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .hero-photo .frame-marks .fm {
+      position: absolute;
+      width: 22px; height: 22px;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .hero-photo .frame-marks .fm.tl { top: 22px; left: 22px; border-right: 0; border-bottom: 0; }
+    .hero-photo .frame-marks .fm.tr { top: 22px; right: 22px; border-left: 0; border-bottom: 0; }
+    .hero-photo .frame-marks .fm.bl { bottom: 22px; left: 22px; border-right: 0; border-top: 0; }
+    .hero-photo .frame-marks .fm.br { bottom: 22px; right: 22px; border-left: 0; border-top: 0; }
+    .hero-photo .hero-text {
+      position: absolute;
+      left: var(--gutter); right: var(--gutter);
+      bottom: 88px;
+      z-index: 6;
+      color: var(--cream);
+    }
+    .hero-photo .hero-text .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244,239,229,0.85);
+      margin-bottom: 22px;
+    }
+    .hero-photo .hero-text h1 {
+      font-family: 'Oswald', 'Inter Tight', sans-serif;
+      font-weight: 700;
+      font-size: clamp(42px, 6.4vw, 108px);
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 2px 32px rgba(0,0,0,0.35);
+      max-width: 20ch;
+    }
+    .hero-photo .hero-text h1 em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.72em;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      color: var(--court-warm);
+    }
+    .hero-photo .hero-text .sub {
+      display: flex; align-items: center; gap: 20px;
+      margin-top: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244,239,229,0.85);
+    }
+    .hero-photo .hero-text .sub .dot {
+      display: inline-block;
+      width: 4px; height: 4px;
+      background: var(--court-warm);
+      border-radius: 999px;
+    }
+    .hero-photo .photo-meta {
+      position: absolute;
+      bottom: 28px; right: var(--gutter);
+      display: flex; gap: 16px; align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244,239,229,0.72);
+      z-index: 6;
+    }
+    .hero-photo .photo-meta .rec {
+      color: #e8514a;
+      animation: recBlink 1.4s ease-in-out infinite;
+    }
+    @keyframes recBlink {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+
+    /* MARQUEE — below hero */
+    .marquee-strip {
+      width: 100%;
+      background: var(--forest-deep);
+      color: var(--linen);
+      padding: 22px 0;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-strip .marquee-inner {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: scroll-left 42s linear infinite;
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+    }
+    .marquee-strip .marquee-inner span {
+      padding: 0 28px;
+      display: inline-flex; align-items: center; gap: 28px;
+    }
+    .marquee-strip .marquee-inner span::after {
+      content: "·";
+      color: var(--court-warm);
+      font-family: 'Inter Tight', sans-serif;
+      opacity: 0.85;
+    }
+    .marquee-strip .marquee-inner em {
+      font-style: italic;
+      color: var(--court-warm);
+    }
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       PHOTO MOOD — two cards B + C
+    ============================================================ */
+    .photo-mood {
+      padding: 100px var(--gutter);
+      background: var(--cream);
+      border-top: 1px solid #e8e3d8;
+      border-bottom: 1px solid #e8e3d8;
+    }
+    .photo-mood .pm-head {
+      display: grid;
+      grid-template-columns: minmax(80px, 100px) 1fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+    .photo-mood .pm-head .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+    }
+    .photo-mood .pm-head h3 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 200;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      text-transform: lowercase;
+      color: var(--ink);
+    }
+    .photo-mood .pm-head h3 em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--forest);
+    }
+    .photo-mood .pm-head .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 12px;
+      max-width: 64ch;
+      line-height: 1.5;
+    }
+    .photo-mood .pm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .photo-mood .pm-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      aspect-ratio: 4 / 5;
+      background: var(--ink);
+    }
+    .photo-mood .pm-card .pm-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .photo-mood .pm-card.b .pm-bg {
+      background-image: url('./assets/concept-b-hero.png');
+      background-position: center 40%;
+    }
+    .photo-mood .pm-card.c .pm-bg {
+      background-image: url('./assets/concept-c-hero.png');
+      background-position: center 50%;
+      filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    }
+    .photo-mood .pm-card .pm-grade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,21,0.05) 35%, rgba(15,23,21,0.7) 100%);
+    }
+    .photo-mood .pm-card .pm-grain {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(rgba(0,0,0,0.16) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 2px 2px, 4px 4px;
+      mix-blend-mode: overlay;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .photo-mood .pm-card.c .pm-cloud-1,
+    .photo-mood .pm-card.c .pm-cloud-2 {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(244,239,229,0.4) 0%, rgba(244,239,229,0.0) 70%);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+    .photo-mood .pm-card.c .pm-cloud-1 {
+      top: 14%; left: -10%; width: 50%; height: 22%;
+      animation: cloudDrift 80s linear infinite;
+      opacity: 0.55;
+    }
+    .photo-mood .pm-card.c .pm-cloud-2 {
+      top: 32%; left: 55%; width: 38%; height: 16%;
+      animation: cloudDrift 100s linear infinite -25s;
+      opacity: 0.35;
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(-15%); }
+      to   { transform: translateX(140%); }
+    }
+    .photo-mood .pm-card .pm-tag {
+      position: absolute;
+      top: 18px; left: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      background: rgba(244,239,229,0.92);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      z-index: 4;
+    }
+    .photo-mood .pm-card .pm-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 999px;
+      background: var(--forest);
+    }
+    .photo-mood .pm-card.c .pm-tag .dot { background: var(--lake); }
+    .photo-mood .pm-card .pm-meta {
+      position: absolute;
+      top: 18px; right: 18px;
+      display: flex; flex-direction: column; gap: 4px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244,239,229,0.7);
+      z-index: 4;
+    }
+    .photo-mood .pm-card .pm-text {
+      position: absolute;
+      left: 22px; right: 22px; bottom: 24px;
+      z-index: 4;
+      color: var(--cream);
+    }
+    .photo-mood .pm-card .pm-text h4 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 200;
+      font-size: clamp(22px, 2.4vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .photo-mood .pm-card .pm-text h4 em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--court-warm);
+    }
+    .photo-mood .pm-card .pm-text .pm-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(244,239,229,0.85);
+      max-width: 40ch;
+    }
+    .photo-mood .pm-notes {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .photo-mood .pm-note {
+      padding: 20px 22px;
+      background: var(--linen);
+      border: 1px solid #e8e3d8;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3a3a36;
+    }
+    .photo-mood .pm-note strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    /* SPECS — palette, typography, moodboard */
+    .specs {
+      padding: 100px var(--gutter);
+      background: var(--linen);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      border-top: 1px solid #e8e3d8;
+    }
+    .specs > div { min-width: 0; }
+    .specs .spec-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--forest);
+      margin-bottom: 22px;
+    }
+    .specs .palette-row { grid-column: span 12; }
+    .specs .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .specs .swatch {
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .specs .swatch .name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .specs .swatch .hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0.6;
+    }
+    .specs .typo-col { grid-column: span 6; }
+    .specs .mood-col { grid-column: span 6; }
+    .specs .tov-col  { grid-column: span 12; padding-top: 16px; border-top: 1px dashed rgba(46,63,53,0.18); }
+    .specs .specimen-display {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 200;
+      font-size: clamp(44px, 5vw, 72px);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      margin-bottom: 20px;
+    }
+    .specs .specimen-display em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--forest);
+    }
+    .specs .specimen-body { font-size: 16px; line-height: 1.65; margin-bottom: 8px; max-width: 50ch; color: #3a3a36; }
+    .specs .specimen-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 14px;
+    }
+    .specs .mood-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .specs .mood-list li {
+      display: flex; gap: 16px; align-items: baseline;
+      font-size: 15px; line-height: 1.5;
+      padding-bottom: 14px; border-bottom: 1px dashed rgba(46,63,53,0.18);
+    }
+    .specs .mood-list li:last-child { border-bottom: none; }
+    .specs .mood-list .m-name { font-weight: 500; flex-shrink: 0; min-width: 14ch; color: var(--ink); }
+    .specs .mood-list .m-desc { opacity: 0.78; flex: 1; color: #3a3a36; }
+    .tov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .tov-card {
+      padding: 24px;
+      background: var(--cream);
+      border: 1px solid #e8e3d8;
+      border-radius: 8px;
+    }
+    .tov-card .tov-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+    .tov-card .tov-text {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .tov-card .tov-text em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--forest);
+    }
+    .arrow-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7em;
+      height: 1.7em;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-style: normal;
+      font-size: 0.78em;
+      line-height: 1;
+      margin-left: 0.4em;
+      vertical-align: -0.18em;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .arrow-circle:hover {
+      background: var(--forest);
+      color: var(--cream);
+      transform: rotate(45deg);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: var(--linen);
+      padding: 80px var(--gutter);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+    }
+    footer h5 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--court-warm);
+      margin-bottom: 18px;
+    }
+    footer p { font-size: 13px; line-height: 1.65; margin-bottom: 10px; color: rgba(244,239,229,0.78); }
+    footer .brand-big {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--linen);
+      grid-column: 1;
+    }
+
+    @media (max-width: 900px) {
+      .structure .str-head { grid-template-columns: 1fr; gap: 16px; }
+      .structure .str-intro p { margin-left: 0; }
+      .structure .market-map { padding: 24px; }
+      .structure .market-map .map-grid { grid-template-columns: repeat(2, 1fr); }
+      .structure .market-map .band.ours { transform: none; }
+      .concept .con-head { grid-template-columns: 1fr; gap: 16px; padding: 80px var(--gutter) 40px; }
+      .concept .summary { margin-left: 0; }
+      .photo-mood .pm-head { grid-template-columns: 1fr; gap: 16px; }
+      .photo-mood .pm-grid { grid-template-columns: 1fr; }
+      .photo-mood .pm-notes { grid-template-columns: 1fr; }
+      .specs { grid-template-columns: 1fr; }
+      .specs .typo-col, .specs .mood-col, .specs .tov-col { grid-column: 1; }
+      footer { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    /* ============================================================
+       MOBILE · ≤ 640px — phones
+    ============================================================ */
+    @media (max-width: 640px) {
+      :root { --gutter: 20px; }
+
+      /* Top nav: drop mix-blend (glitches on colored backgrounds),
+         keep compact links, hide preview-banner */
+      nav.top { padding: 14px var(--gutter); mix-blend-mode: normal; color: var(--ink); }
+      nav.top .brand { font-size: 14px; }
+      nav.top .links { gap: 14px; font-size: 10px; }
+      .preview-banner { display: none; }
+
+      /* INTRO — more compact */
+      .intro { min-height: 0; padding: 96px var(--gutter) 56px; }
+      .intro .eyebrow { font-size: 10px; margin-bottom: 20px; }
+      .intro h1 { font-size: clamp(34px, 9vw, 56px); margin-bottom: 24px; letter-spacing: -0.03em; }
+      .intro .desc { font-size: 15px; line-height: 1.6; margin-bottom: 32px; }
+      .intro .quick-nav { gap: 10px; }
+      .intro .quick-nav a { padding: 14px 18px; font-size: 11px; min-height: 44px; display: inline-flex; align-items: center; }
+
+      /* STRUCTURE */
+      .structure { padding: 64px 0 64px; }
+      .structure .str-head { padding: 0 var(--gutter) 36px; }
+      .structure .str-head h2 { font-size: clamp(28px, 8vw, 44px); }
+      .structure .str-intro { padding: 0 var(--gutter) 36px; }
+      .structure .str-intro p { font-size: 15px; }
+
+      /* market-map → 1 column, no raised "ours" */
+      .structure .market-map { margin: 0 var(--gutter) 48px; padding: 20px; }
+      .structure .market-map .map-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+      .structure .market-map .band { min-height: 0; padding: 18px 16px; }
+      .structure .market-map .band.ours { box-shadow: 0 8px 20px rgba(46,63,53,0.18); }
+      .structure .market-map .band .b-price { font-size: 19px; }
+      .structure .market-map .utp { padding: 18px 20px; }
+      .structure .market-map .utp .utp-text { font-size: 16px; line-height: 1.45; }
+      .structure .market-map .price-note { font-size: 10px; padding: 14px 16px; }
+
+      /* 14 site blocks */
+      .structure .str-blocks { grid-template-columns: 1fr; gap: 12px; }
+      .structure .str-blocks li { padding: 20px 18px; }
+      .structure .str-blocks .b-name { font-size: 18px; }
+      .structure .str-blocks .b-desc { font-size: 13.5px; }
+
+      /* CONCEPT head */
+      .concept .con-head { padding: 64px var(--gutter) 32px; }
+      .concept .con-head h2 { font-size: clamp(30px, 9vw, 52px); }
+      .concept .summary { padding: 0 var(--gutter) 48px; font-size: 15.5px; }
+
+      /* HERO B — the key spot for mobile */
+      .hero-photo { min-height: 92svh; max-height: none; }
+      @supports not (height: 100svh) {
+        .hero-photo { min-height: 92vh; }
+      }
+      .hero-photo .photo-bg { background-position: center 35%; }
+      /* crop to portrait: keep the face/ball in frame */
+      .hero-photo .fake-nav {
+        top: 18px; left: var(--gutter); right: var(--gutter);
+        font-size: 10px; letter-spacing: 0.12em;
+      }
+      .hero-photo .fake-nav .brand { font-size: 18px; }
+      /* right-hand menu items don't fit — hide them, keep only the brand */
+      .hero-photo .fake-nav .right { display: none; }
+      /* drop frame marks — just noise on a small screen */
+      .hero-photo .frame-marks { display: none; }
+      .hero-photo .flash { width: 55%; height: 28%; top: 6%; right: 4%; }
+
+      .hero-photo .hero-text {
+        bottom: 80px; left: var(--gutter); right: var(--gutter);
+      }
+      .hero-photo .hero-text .eyebrow {
+        font-size: 9.5px; letter-spacing: 0.18em; margin-bottom: 14px;
+        max-width: 28ch; line-height: 1.5;
+      }
+      .hero-photo .hero-text h1 {
+        font-size: clamp(32px, 9.4vw, 52px);
+        line-height: 1.02;
+        max-width: none;
+        text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+      }
+      .hero-photo .hero-text h1 em { font-size: 0.78em; }
+      .hero-photo .hero-text .sub {
+        margin-top: 20px;
+        flex-wrap: wrap; gap: 10px;
+        font-size: 10px; letter-spacing: 0.12em;
+      }
+
+      /* remove photo-meta entirely on mobile — extra noise,
+         keep only the sub labels in hero-text */
+      .hero-photo .photo-meta { display: none; }
+
+      /* sub: keep only two key facts instead of four */
+      .hero-photo .hero-text .sub .m-hide { display: none; }
+
+      /* MARQUEE — smaller font */
+      .marquee-strip { padding: 16px 0; }
+      .marquee-strip .marquee-inner { font-size: 18px; }
+      .marquee-strip .marquee-inner span { padding: 0 18px; gap: 18px; }
+
+      /* PHOTO MOOD */
+      .photo-mood { padding: 64px var(--gutter); }
+      .photo-mood .pm-head { margin-bottom: 32px; }
+      .photo-mood .pm-head h3 { font-size: clamp(28px, 8vw, 44px); }
+      .photo-mood .pm-grid { gap: 16px; }
+      .photo-mood .pm-card { aspect-ratio: 3 / 4; }
+      .photo-mood .pm-card .pm-text { left: 18px; right: 18px; bottom: 18px; }
+      .photo-mood .pm-card .pm-text h4 { font-size: 22px; }
+      .photo-mood .pm-card .pm-text .pm-desc { font-size: 12px; }
+      .photo-mood .pm-card .pm-tag { top: 14px; left: 14px; font-size: 9px; padding: 5px 10px; }
+      .photo-mood .pm-card .pm-meta { top: 14px; right: 14px; font-size: 8px; }
+      .photo-mood .pm-notes { margin-top: 20px; gap: 14px; }
+      .photo-mood .pm-note { padding: 18px 18px; font-size: 13.5px; }
+
+      /* SPECS */
+      .specs { padding: 64px var(--gutter); gap: 36px; }
+      .specs .palette-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .specs .swatch { aspect-ratio: 5/3; padding: 14px; }
+      .specs .swatch .name, .specs .swatch .hex { font-size: 10px; }
+      .specs .specimen-display { font-size: clamp(36px, 9vw, 56px); }
+      .specs .specimen-body { font-size: 14.5px; line-height: 1.6; }
+      .specs .specimen-mono { font-size: 11px; }
+      /* mood-list — as a column, no min-width */
+      .specs .mood-list li { flex-direction: column; gap: 4px; align-items: flex-start; padding-bottom: 12px; }
+      .specs .mood-list .m-name { min-width: 0; font-size: 14px; }
+      .specs .mood-list .m-desc { font-size: 13.5px; }
+      .tov-grid { grid-template-columns: 1fr; gap: 14px; }
+      .tov-card { padding: 20px; }
+      .tov-card .tov-text { font-size: 17px; line-height: 1.4; }
+
+      /* FOOTER */
+      footer { padding: 56px var(--gutter); gap: 24px; }
+      footer .brand-big { font-size: 44px; }
+      footer h5 { font-size: 10px; }
+      footer p { font-size: 12.5px; }
+    }
+
+    /* very narrow screens — small phones (≤380px) */
+    @media (max-width: 380px) {
+      .hero-photo .hero-text h1 { font-size: clamp(28px, 8.8vw, 44px); }
+      .marquee-strip .marquee-inner { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="brand">ovalno × the social set</div>
+  <div class="links">
+    <a href="#structure">structure</a>
+    <a href="#concept">moodboard</a>
+  </div>
+</nav>
+
+<div class="preview-banner">moodboard · v0.6 · 2026-05-18</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="eyebrow">OVALNO · MOODBOARD · THE SOCIAL SET</div>
+  <h1>landing-page moodboard for a <em>tennis camp</em> on issyk-kul</h1>
+  <p class="desc">
+    This is a moodboard for sign-off, not a finished site. First the skeleton — 14 blocks based on Petya's analysis (25 pages) and our market research, plus our spot on the price scale and the main USP. Then the visual treatment: the main hero comes from direction B (film photography with a light flash, a shot on the Kapriz Sport court), while the location's mood comes from direction C (drone footage, sanctuary). The palette, typography and tone of voice below set the tone for the entire future site.
+  </p>
+  <div class="quick-nav">
+    <a href="#structure">00 · Site structure</a>
+    <a href="#concept">01 · Moodboard</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRUCTURE — skeleton
+============================================================ -->
+<section id="structure" class="structure">
+  <header class="str-head">
+    <div><div class="num">00 / 01</div></div>
+    <div>
+      <h2>site structure</h2>
+      <div class="meta">based on Petya's analysis (25 pp) + our market research</div>
+    </div>
+  </header>
+
+  <div class="str-intro">
+    <p>
+      The skeleton doesn't depend on the visual style — it's dictated by the market, the target audience's needs and the typical objections from the research. The moodboard below sets the voice, the font, the rhythm, the shots. The structure and the set of messages stay the same.
+    </p>
+  </div>
+
+  <div class="market-map">
+    <div class="map-title">Where we sit in the premium tennis-camp market</div>
+    <div class="map-grid">
+      <div class="band turkey">
+        <div class="b-label">budget Turkey</div>
+        <div class="b-price">€620–1100</div>
+        <div class="b-note">Kochkin Team, Tcamp Antalya</div>
+      </div>
+      <div class="band cis">
+        <div class="b-label">Russia / CIS</div>
+        <div class="b-price">32–155k ₽</div>
+        <div class="b-note">10is, Tcamp, Ostrovsky School</div>
+      </div>
+      <div class="band ours">
+        <div class="b-label">us · Issyk-Kul 2026</div>
+        <div class="b-price">$2235–3470</div>
+        <div class="b-note">accommodation and tennis training. The first positioned premium camp for Russian-speaking adults in Central Asia.</div>
+      </div>
+      <div class="band villa">
+        <div class="b-label">premium villa Europe</div>
+        <div class="b-price">€1500–4000</div>
+        <div class="b-note">Bagelcamp Serbia, Le Court Georgia</div>
+      </div>
+      <div class="band top">
+        <div class="b-label">top benchmark</div>
+        <div class="b-price">€1620–4030</div>
+        <div class="b-note">Rafa Nadal Academy</div>
+      </div>
+    </div>
+    <div class="price-note">
+      <strong>what's included in the price:</strong> accommodation at the Kapriz Sport hotel and tennis training per the program. The flight is paid by the participant separately — everyone has their own departure city, so we don't cover airfare.
+    </div>
+    <div class="utp">
+      <div class="utp-label">main USP in the hero</div>
+      <div class="utp-text"><em>European-level training and service</em> in visa-free Central Asia, the only location accessible without visas to the entire CIS audience at once (Russia, Kazakhstan, Belarus, Uzbekistan, Kyrgyzstan).</div>
+    </div>
+  </div>
+
+  <div class="str-grid">
+    <ol class="str-blocks">
+      <li>
+        <div class="b-num">01</div>
+        <div class="b-name">Hero</div>
+        <div class="b-desc">Full-screen shot on location (in this moodboard — the photo on the court). Headline about the premium camp on Issyk-Kul, summer 2026. CTA to WhatsApp.</div>
+        <div class="b-why">So that within 3 seconds it reads: where, what, for whom, when.</div>
+      </li>
+      <li>
+        <div class="b-num">02</div>
+        <div class="b-name">Location in numbers</div>
+        <div class="b-desc">1607 m altitude · 14 spots per group · 12+ hours of court per week · 5 visa-free CIS countries · 4 sessions.</div>
+        <div class="b-why">To quickly compare with competitors and get a sense of scale.</div>
+      </li>
+      <li>
+        <div class="b-num">03</div>
+        <div class="b-name">Why Issyk-Kul</div>
+        <div class="b-desc">4–5 USP cards: visa-free access, the nature of a high-altitude lake, no competitors, a margin for quality.</div>
+        <div class="b-why">We address "why not Turkey / not Dubai" here, gracefully, without attacking.</div>
+      </li>
+      <li>
+        <div class="b-num">04</div>
+        <div class="b-name">4 sessions of summer 2026</div>
+        <div class="b-desc">Cards with dates, prices, highlights: mid-June 10 days / $1500 · early July / $1700–1800 · late July / $2000 (with gala) · late August with a -15% discount.</div>
+        <div class="b-why">Let them choose and convey urgency.</div>
+      </li>
+      <li>
+        <div class="b-num">05</div>
+        <div class="b-name">Hour-by-hour daily program</div>
+        <div class="b-desc">07:00 court · 11:00 breakfast with a view · 14:00 SPA / SUP · 17:00 match with the coach · 20:00 dinner with local cuisine.</div>
+        <div class="b-why">Addresses the need for a "structured program".</div>
+      </li>
+      <li>
+        <div class="b-num">06</div>
+        <div class="b-name">Coaches</div>
+        <div class="b-desc">Two large portraits. Photo, credentials ITF/GPTCA/CMS/MS, a first-person quote.</div>
+        <div class="b-why">Faces are the brand's main asset; the premium segment buys "quality coaches".</div>
+      </li>
+      <li>
+        <div class="b-num">07</div>
+        <div class="b-name">Location and the Kapriz hotel</div>
+        <div class="b-desc">Drone shot of the lake (see the moodboard below, photo from the client), photos of the rooms, restaurant, SPA, pool.</div>
+        <div class="b-why">The premium audience buys "a premium getaway alongside tennis", not just the court.</div>
+      </li>
+      <li>
+        <div class="b-num">08</div>
+        <div class="b-name">Not just tennis</div>
+        <div class="b-desc">Wineries, kumis tours, JEEP trips to the Grigorievskoe gorge, horseback treks to Kol-Tor, SUP, an herbal banya, yoga on the pier.</div>
+        <div class="b-why">Addresses the "not too tennis-focused" constraint — half the program is off the court.</div>
+      </li>
+      <li>
+        <div class="b-num">09</div>
+        <div class="b-name">Rates</div>
+        <div class="b-desc">4 options: DBL standard · DBL upgraded · SGL · companion without tennis. Transparent, no hidden surcharges.</div>
+        <div class="b-why">We address "expensive" with a breakdown and comparison. The companion rate builds a community of "our people".</div>
+      </li>
+      <li>
+        <div class="b-num">10</div>
+        <div class="b-name">FAQ</div>
+        <div class="b-desc">8–12 questions: visa, flight, what to bring, meals, racket, installment plan, cancellation, trial session.</div>
+        <div class="b-why">Each of the 7 typical objections from the research gets an answer.</div>
+      </li>
+      <li>
+        <div class="b-num">11</div>
+        <div class="b-name">Reviews with photos</div>
+        <div class="b-desc">Placeholder after the first season. For now temporarily hidden or covered by a commitment.</div>
+        <div class="b-why">We don't fake social proof — it reads as fake and kills the premium feel.</div>
+      </li>
+      <li>
+        <div class="b-num">12</div>
+        <div class="b-name">Partners and media</div>
+        <div class="b-desc">Tecnifibre / Wilson / Head, the Kapriz hotel, the tennis federations of Kyrgyzstan and Kazakhstan.</div>
+        <div class="b-why">A logo wall is a niche standard; without it the site feels "amateur".</div>
+      </li>
+      <li>
+        <div class="b-num">13</div>
+        <div class="b-name">Application form</div>
+        <div class="b-desc">Name, phone, Telegram / WhatsApp, NTRP level. No long fields.</div>
+        <div class="b-why">The main conversion element. Fewest fields = most leads.</div>
+      </li>
+      <li>
+        <div class="b-num">14</div>
+        <div class="b-name">Floating CTA</div>
+        <div class="b-desc">A "Book now" button + WhatsApp + Telegram + email visible on any screen.</div>
+        <div class="b-why">Any scroll position = one second to contact.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONCEPT — moodboard
+============================================================ -->
+<section id="concept" class="concept">
+  <header class="con-head">
+    <div><div class="num">01 / 01</div></div>
+    <div>
+      <h2>moodboard · <em>film</em> + sanctuary</h2>
+      <div class="meta">hero direction B (film, flash) · location mood direction C (drone, sanctuary)</div>
+    </div>
+  </header>
+
+  <div class="summary">
+    A modern take on premium without the classic heaviness. The B treatment — film photography with a light flash, a shot on the Kapriz Sport court, a marquee strip, the Inter Tight grotesque in lowercase. From C we take the mood of nature: a drone perspective of the lake, a sanctuary palette of <em>forest — sage — warm beige — deep water</em>. The hero below is a working prototype. Then come two cards: the hero aesthetic (B) and the location aesthetic (C). The full site layout appears after the moodboard is signed off.
+  </div>
+</section>
+
+<!-- HERO B — photo on the court, film + flash -->
+<div class="hero-photo">
+  <div class="photo-bg"></div>
+  <div class="photo-grade"></div>
+  <div class="vignette"></div>
+  <div class="flash"></div>
+  <div class="grain"></div>
+  <div class="frame-marks">
+    <span class="fm tl"></span><span class="fm tr"></span>
+    <span class="fm bl"></span><span class="fm br"></span>
+  </div>
+  <div class="fake-nav">
+    <span class="brand">the social set</span>
+    <span class="right">
+      <span>program</span>
+      <span>coaches</span>
+      <span>location</span>
+      <span>sessions</span>
+      <span>sign up</span>
+    </span>
+  </div>
+  <div class="hero-text">
+    <div class="eyebrow"><span>SS / 26 · ISSYK-KUL</span><span class="m-hide"> · 4 SESSIONS · KAPRIZ SPORT</span></div>
+    <h1>we run tennis and padel camps <em>around the world</em></h1>
+    <div class="sub">
+      <span>summer 2026</span>
+      <span class="dot"></span>
+      <span>1607 m</span>
+      <span class="dot m-hide"></span>
+      <span class="m-hide">14 spots per group</span>
+    </div>
+  </div>
+  <div class="photo-meta">
+    <span class="rec">● rec</span>
+    <span>roll 04 / frame 26</span>
+    <span>kodak portra 400</span>
+    <span>kapriz sport · 06:14</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>tennis</span><span><em>body</em></span><span>lake</span><span><em>table</em></span><span>summer 2026</span><span>issyk-kul · 1607 m</span><span><em>14 spots</em></span><span>4 sessions</span>
+    <span>tennis</span><span><em>body</em></span><span>lake</span><span><em>table</em></span><span>summer 2026</span><span>issyk-kul · 1607 m</span><span><em>14 spots</em></span><span>4 sessions</span>
+  </div>
+</div>
+
+<!-- PHOTO MOOD — two cards -->
+<section class="photo-mood">
+  <header class="pm-head">
+    <div><div class="num">02 / 01</div></div>
+    <div>
+      <h3>two shooting <em>directions</em></h3>
+      <div class="meta">hero (B) — film, flash, court. location (C) — drone, sanctuary, lake. Both shots were sent by the client; the edit is film-style.</div>
+    </div>
+  </header>
+
+  <div class="pm-grid">
+    <div class="pm-card b">
+      <div class="pm-bg"></div>
+      <div class="pm-grade"></div>
+      <div class="pm-grain"></div>
+      <div class="pm-tag"><span class="dot"></span>hero · direction B</div>
+      <div class="pm-meta">
+        <span>kodak portra 400</span>
+        <span>roll 04 / frame 26</span>
+        <span>kapriz sport</span>
+      </div>
+      <div class="pm-text">
+        <h4>film <em>and flash</em></h4>
+        <div class="pm-desc">A shot on the court, warm grain, an edit styled after Portra 400. A light flash at the top right. Frame marks in the corners, a film edge.</div>
+      </div>
+    </div>
+
+    <div class="pm-card c">
+      <div class="pm-bg"></div>
+      <div class="pm-cloud-1"></div>
+      <div class="pm-cloud-2"></div>
+      <div class="pm-grade"></div>
+      <div class="pm-grain"></div>
+      <div class="pm-tag"><span class="dot"></span>location · element C</div>
+      <div class="pm-meta">
+        <span>dji mavic 3 pro</span>
+        <span>alt 240 m</span>
+        <span>42°25′ N · 77°08′ E</span>
+      </div>
+      <div class="pm-text">
+        <h4>drone <em>over the water</em></h4>
+        <div class="pm-desc">An aerial shot of the lake, low saturation, drifting clouds. A sanctuary mood à la Aman / Six Senses. Used in the "Location" block and in the nature cards.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pm-notes">
+    <div class="pm-note">
+      <strong>What hero B addresses</strong>
+      The client's "not too tennis-focused" constraint — a shot on the court, but in lifestyle photography, not a sports report. The flash and film create a premium editorial tone, without advertising gloss.
+    </div>
+    <div class="pm-note">
+      <strong>What element C adds</strong>
+      Removes the risk of "photos only on the court" — the premium audience buys the location as much as the training. The drone shot and clouds shift the conversation to the scale of the lake and the quiet of Issyk-Kul.
+    </div>
+  </div>
+</section>
+
+<!-- SPECS — palette, typography, moodboard, tone of voice -->
+<section class="specs">
+  <div class="palette-row">
+    <div class="spec-title">Palette · modern luxury, green + warm beige</div>
+    <div class="palette-grid">
+      <div class="swatch" style="background:#F4EFE5; color:#0F1715; border-color:#e8e3d8"><div class="name">linen</div><div class="hex">#F4EFE5</div></div>
+      <div class="swatch" style="background:#CBB89B; color:#0F1715"><div class="name">court warm</div><div class="hex">#CBB89B</div></div>
+      <div class="swatch" style="background:#A8B8AD; color:#0F1715"><div class="name">sage</div><div class="hex">#A8B8AD</div></div>
+      <div class="swatch" style="background:#2E3F35; color:#F4EFE5"><div class="name">forest</div><div class="hex">#2E3F35</div></div>
+      <div class="swatch" style="background:#36546A; color:#F4EFE5"><div class="name">lake</div><div class="hex">#36546A</div></div>
+      <div class="swatch" style="background:#0F1715; color:#F4EFE5"><div class="name">ink</div><div class="hex">#0F1715</div></div>
+    </div>
+  </div>
+
+  <div class="typo-col">
+    <div class="spec-title">Typography · grotesque + accent</div>
+    <div class="specimen-display">aa — <em>ii</em></div>
+    <div class="specimen-body"><strong>Display: Inter Tight</strong> 200 / 300, lowercase, letter-spacing −0.035em. A cool grotesque, thin weights. The site's main voice.</div>
+    <div class="specimen-body"><strong>Accent: Fraunces italic</strong> 400 — a modern serif italic with variable optical size. Used in accent words inside headings and in branding.</div>
+    <div class="specimen-body"><strong>Body: Inter Tight</strong> 400, Sentence Case.</div>
+    <div class="specimen-body"><strong>Mono: JetBrains Mono</strong> for metadata, number labels, coordinates, technical captions under the frame (like "kodak portra 400" in the hero).</div>
+    <div class="specimen-mono">SS·26 / ISSYK-KUL / 4 SESSIONS / 1607 M</div>
+  </div>
+
+  <div class="mood-col">
+    <div class="spec-title">Moodboard · tone references</div>
+    <ul class="mood-list">
+      <li><span class="m-name">Le Court Tbilisi</span><span class="m-desc">main reference: sport + lifestyle, premium without vipness</span></li>
+      <li><span class="m-name">Jacquemus campaigns</span><span class="m-desc">running brand marquees, film shots, postcard-style frame (direction B)</span></li>
+      <li><span class="m-name">The Row Sport</span><span class="m-desc">quiet luxury in sportswear, a thin serif italic</span></li>
+      <li><span class="m-name">Kodak Portra 400</span><span class="m-desc">film processing of shots, warm grain (direction B)</span></li>
+      <li><span class="m-name">Aman / Six Senses</span><span class="m-desc">slow luxury travel, a sanctuary palette of stone and sage (direction C)</span></li>
+      <li><span class="m-name">Diamond Rose Sanctuary</span><span class="m-desc">drone perspective, a circular CTA arrow (direction C)</span></li>
+      <li><span class="m-name">Aesop</span><span class="m-desc">typographic restraint, four program lines</span></li>
+    </ul>
+  </div>
+
+  <div class="tov-col">
+    <div class="spec-title">Tone of voice · how we write on the site</div>
+    <div class="tov-grid">
+      <div class="tov-card">
+        <div class="tov-label">Hero · headline</div>
+        <div class="tov-text">we run tennis and padel camps <em>around the world</em></div>
+      </div>
+      <div class="tov-card">
+        <div class="tov-label">USP · one line</div>
+        <div class="tov-text">European-level training <em>in visa-free</em> Central Asia</div>
+      </div>
+      <div class="tov-card">
+        <div class="tov-label">CTA · little arrow</div>
+        <div class="tov-text">sign up <span class="arrow-circle">↗</span></div>
+      </div>
+      <div class="tov-card">
+        <div class="tov-label">Coach card</div>
+        <div class="tov-text">Name. ITF · GPTCA. "I think a week on Issyk-Kul <em>is worth three</em> in Turkey — the altitude, the quiet, the format."</div>
+      </div>
+      <div class="tov-card">
+        <div class="tov-label">FAQ · question</div>
+        <div class="tov-text">What if I'm <em>too weak</em> for the camp? There's a trial session on day one, and groups are split by level.</div>
+      </div>
+      <div class="tov-card">
+        <div class="tov-label">Rate · caption</div>
+        <div class="tov-text">DBL upgraded · lake view <em>from $2,800</em> / week · accommodation and training. Flight separate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand-big">ovalno</div>
+  <div>
+    <h5>Moodboard</h5>
+    <p>The Social Set · Premium tennis camp · Issyk-Kul · Summer 2026</p>
+    <p>v0.6 · 2026-05-18 · moodboard for sign-off: hero direction B + mood C</p>
+    <p>Sources: brief, Pyotr Yurievich's research (25 pp), photo on the court + drone shot of the location (sent by the client)</p>
+  </div>
+  <div>
+    <h5>Next step</h5>
+    <p>We approve the moodboard → move on to the full design of the 14 blocks per the skeleton above. In parallel — a shoot day on location (at minimum: coaches, the daily program, the Kapriz hotel, dinner on the pier).</p>
+    <p>Time to launch: 5–6 weeks from start.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin · TSS Camp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1714;
+      --panel: #17211d;
+      --panel-2: #1d2823;
+      --ink: #f4efe5;
+      --muted: #94a39c;
+      --border: rgba(244,239,229,0.10);
+      --border-2: rgba(244,239,229,0.18);
+      --forest: #2a3f37;
+      --warm: #cbb89b;
+      --warn: #c45a44;
+      --ok: #6f9a6f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    header {
+      padding: 22px 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .h-top { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .brand { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm); }
+    .h-title { font-size: 18px; font-weight: 600; margin: 0; }
+    .h-stats { margin-left: auto; display: flex; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+    .h-stats b { color: var(--ink); font-weight: 500; }
+
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      padding: 12px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--warm); border-bottom-color: var(--warm); }
+
+    .panel { display: none; padding: 0 0 60px; }
+    .panel.active { display: block; }
+
+    /* === TOOLBAR === */
+    .toolbar {
+      padding: 14px 28px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .toolbar select, .toolbar input, .toolbar button {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .toolbar input { text-transform: none; letter-spacing: 0; min-width: 220px; }
+    .toolbar button:hover, .toolbar select:hover { border-color: var(--warm); }
+    .toolbar button.primary { background: var(--warm); color: #14201b; border-color: var(--warm); }
+    .toolbar button.primary:hover { background: #d8c9b0; }
+    .toolbar .spacer { flex: 1; }
+
+    .wrap { padding: 0 28px; }
+
+    /* === TABLES === */
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    thead th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-2);
+      font-weight: 500;
+    }
+    tbody td {
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: var(--panel); }
+    tbody tr.read { opacity: 0.55; }
+    tbody tr.done { opacity: 0.45; }
+    tbody tr.trash { display: none; }
+    .col-ts { white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); width: 1%; }
+    .col-source { width: 1%; white-space: nowrap; }
+    .col-name { width: 14%; font-weight: 500; }
+    .col-contact { width: 16%; }
+    .col-attr { width: 18%; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .col-attr b { color: var(--ink); font-weight: 500; }
+    .col-msg { color: var(--ink); }
+    .col-actions { width: 1%; white-space: nowrap; }
+
+    .col-num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .col-pct { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--ok); }
+
+    /* === FUNNEL === */
+    .funnel-wrap { margin: 22px 0 26px; padding: 22px 24px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .funnel-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+    .funnel-row { display: grid; grid-template-columns: 220px 1fr 100px 90px; gap: 14px; align-items: center; padding: 8px 0; }
+    .funnel-label { font-size: 13px; color: var(--ink); }
+    .funnel-bar-wrap { position: relative; height: 22px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+    .funnel-bar { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--warm), #b29d7e); border-radius: 6px; transition: width 0.6s cubic-bezier(.2,.7,.3,1); }
+    .funnel-bar.lead { background: linear-gradient(90deg, var(--ok), #557955); }
+    .funnel-users { font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: right; color: var(--ink); }
+    .funnel-cr { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: right; color: var(--ok); }
+    .funnel-cr.weak { color: var(--warn); }
+    .funnel-cr.muted { color: var(--muted); }
+    .funnel-headers { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    @media (max-width: 720px) { .funnel-row { grid-template-columns: 150px 1fr 70px 60px; } }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.10em; text-transform: uppercase; border: 1px solid var(--border-2); color: var(--muted); }
+    .badge.hero { color: var(--warm); border-color: rgba(203,184,155,0.4); }
+    .badge.apply { color: var(--ok); border-color: rgba(111,154,111,0.45); }
+
+    .tier { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.10em; text-transform: uppercase; border: 1px solid var(--border-2); margin-left: 6px; vertical-align: middle; }
+    .tier::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .tier.hot { color: #e07a5f; border-color: rgba(224,122,95,0.5); }
+    .tier.warm { color: var(--warm); border-color: rgba(203,184,155,0.4); }
+    .tier.cold { color: var(--muted); border-color: var(--border-2); }
+    .tier-score { font-size: 9px; opacity: 0.6; margin-left: 3px; }
+
+    .copyable { cursor: pointer; }
+    .copyable:hover { color: var(--warm); }
+
+    .act { background: transparent; border: 1px solid var(--border-2); color: var(--muted); padding: 5px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.10em; text-transform: uppercase; cursor: pointer; margin-right: 4px; transition: color 0.15s, border-color 0.15s; }
+    .act:hover { color: var(--ink); border-color: var(--warm); }
+    .act.danger:hover { color: var(--warn); border-color: var(--warn); }
+
+    .empty { padding: 80px 0; text-align: center; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* === UTM GENERATOR === */
+    .utm-wrap { padding: 28px; max-width: 920px; }
+    .utm-desc { color: var(--muted); margin: 0 0 26px; font-size: 14px; line-height: 1.55; }
+    .utm-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .preset {
+      padding: 8px 16px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase;
+      background: var(--panel); color: var(--ink); border: 1px solid var(--border-2);
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .preset:hover { border-color: var(--warm); }
+    .preset.active { background: var(--warm); color: #14201b; border-color: var(--warm); }
+
+    .utm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 28px; }
+    @media (max-width: 700px) { .utm-grid { grid-template-columns: 1fr; } }
+    .field { display: block; }
+    .field label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .field input { width: 100%; padding: 11px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--border-2); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .field input:focus { outline: none; border-color: var(--warm); }
+    .field .hint { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+    .out-box { background: var(--panel); border: 1px solid var(--border-2); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .out-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .out-url { font-family: 'JetBrains Mono', monospace; font-size: 13px; word-break: break-all; color: var(--ink); }
+    .out-row { display: flex; align-items: center; gap: 12px; }
+    .out-row .out-url { flex: 1; }
+    .copy-btn {
+      padding: 8px 16px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase;
+      background: var(--warm); color: #14201b; border: 0; cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn:hover { background: #d8c9b0; }
+    .copy-btn.copied { background: var(--ok); color: var(--ink); }
+
+    /* === TOAST === */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 20px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 999; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-top">
+      <div>
+        <div class="brand">TSS Camp · Admin</div>
+        <h1 class="h-title" id="hTitle">Leads</h1>
+      </div>
+      <div class="h-stats" id="hStats"></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="leads">Leads</button>
+      <button class="tab" data-tab="utm">UTM generator</button>
+      <button class="tab" data-tab="analytics">Analytics</button>
+      <button class="tab" data-tab="content">Content</button>
+      <button class="tab" data-tab="program">Program &amp; pricing</button>
+    </nav>
+  </header>
+
+  <!-- ============ LEADS ============ -->
+  <section class="panel active" id="panel-leads">
+    <div class="toolbar">
+      <select id="filterStatus">
+        <option value="active">Active</option>
+        <option value="new">New only</option>
+        <option value="read">Read</option>
+        <option value="done">Closed</option>
+        <option value="all">All including trash</option>
+      </select>
+      <select id="filterSource">
+        <option value="">All sources</option>
+        <option value="hero-section">Hero form</option>
+        <option value="apply-section">Apply form</option>
+      </select>
+      <select id="filterTier">
+        <option value="">All temperatures</option>
+        <option value="hot">🔥 Hot only</option>
+        <option value="warm">Warm</option>
+        <option value="cold">Cold</option>
+      </select>
+      <input id="search" type="search" placeholder="Search by name, contact, UTM…">
+      <div class="spacer"></div>
+      <button id="exportCsv">Export CSV</button>
+      <button id="refresh" class="primary">Refresh</button>
+    </div>
+    <div class="wrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th class="col-ts">Time</th>
+            <th class="col-source">Source</th>
+            <th class="col-name">Name</th>
+            <th class="col-contact">Contact</th>
+            <th class="col-attr">UTM</th>
+            <th class="col-msg">Message</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>Empty</div>
+    </div>
+  </section>
+
+  <!-- ============ UTM GENERATOR ============ -->
+  <section class="panel" id="panel-utm">
+    <div class="utm-wrap">
+      <p class="utm-desc">Generates tagged links for placements. On a visit the tags are stored in the session and attached to the lead — you'll see the source in the table and in Analytics.</p>
+
+      <p class="mono" style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 10px;">Placement type</p>
+      <div class="utm-presets" id="utmPresets"></div>
+
+      <div class="utm-grid">
+        <div class="field">
+          <label>utm_source</label>
+          <input id="uSource" type="text" placeholder="tg">
+          <div class="hint">Where from: tg, vk, instagram, yandex…</div>
+        </div>
+        <div class="field">
+          <label>utm_medium</label>
+          <input id="uMedium" type="text" placeholder="cpm">
+          <div class="hint">Type: cpm, cpc, barter, organic, email</div>
+        </div>
+        <div class="field">
+          <label>utm_campaign</label>
+          <input id="uCampaign" type="text" placeholder="camp-iyul">
+          <div class="hint">Campaign: camp-iyul, retarget-q3</div>
+        </div>
+        <div class="field">
+          <label>utm_content</label>
+          <input id="uContent" type="text" placeholder="hero-banner">
+          <div class="hint">Creative/channel: hero-banner, story-1, channel-name</div>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>utm_term <span style="opacity:0.5;text-transform:none;letter-spacing:0">— optional</span></label>
+          <input id="uTerm" type="text" placeholder="tennis+camp">
+          <div class="hint">Keyword (for paid search)</div>
+        </div>
+      </div>
+
+      <div class="out-box">
+        <div class="out-label">Site link</div>
+        <div class="out-row">
+          <div class="out-url" id="outUrl">https://tenniscamp.social/</div>
+          <button class="copy-btn" id="copySite">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANALYTICS ============ -->
+  <section class="panel" id="panel-analytics">
+    <div class="toolbar">
+      <select id="period">
+        <option value="1d">24 hours</option>
+        <option value="7d">7 days</option>
+        <option value="30d" selected>30 days</option>
+        <option value="90d">90 days</option>
+        <option value="all">All time</option>
+      </select>
+      <div class="spacer"></div>
+      <span class="mono" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);" id="aPeriodInfo"></span>
+      <button id="aRefresh" class="primary">Refresh</button>
+    </div>
+    <div class="wrap">
+      <div class="h-stats" style="margin: 18px 0 6px;" id="aTotals"></div>
+      <div class="funnel-wrap" id="funnelBox" hidden>
+        <p class="funnel-title">Funnel by stage</p>
+        <div class="funnel-headers funnel-row">
+          <div>Stage</div>
+          <div></div>
+          <div style="text-align:right">Unique</div>
+          <div style="text-align:right">CR from previous</div>
+        </div>
+        <div id="funnelRows"></div>
+      </div>
+      <table id="aTbl">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Medium</th>
+            <th>Campaign</th>
+            <th>Content</th>
+            <th class="col-num">Visits</th>
+            <th class="col-num">Unique</th>
+            <th class="col-num">Leads</th>
+            <th class="col-pct">CR</th>
+          </tr>
+        </thead>
+        <tbody id="aRows"></tbody>
+      </table>
+      <div id="aEmpty" class="empty" hidden>No data yet</div>
+    </div>
+  </section>
+
+  <!-- ============ CONTENT ============ -->
+  <section class="panel" id="panel-content">
+    <style>
+      .te { display:flex; gap:0; height:calc(100vh - 132px); border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--panel); }
+      .te-left { width:430px; min-width:340px; display:flex; flex-direction:column; border-right:1px solid var(--border); }
+      .te-bar { padding:12px 16px; border-bottom:1px solid var(--border); }
+      .te-hint { font-size:12px; line-height:1.5; color:var(--muted); }
+      .te-list { flex:1; overflow-y:auto; padding:6px 14px 16px; }
+      .te-loading { color:var(--muted); font-size:13px; padding:24px 4px; }
+      .te-sec { margin-top:18px; }
+      .te-sec:first-child { margin-top:8px; }
+      .te-sec-title { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--warm); padding:6px 0 4px; position:sticky; top:0; background:var(--panel); z-index:1; }
+      .te-field { margin:10px 0 4px; }
+      .te-label { font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+      .te-input { width:100%; box-sizing:border-box; resize:none; overflow:hidden; min-height:38px; padding:9px 11px; border-radius:9px; border:1px solid var(--border-2); background:#10191500; background-color:rgba(0,0,0,0.18); color:var(--ink); font:14px/1.45 'Inter',system-ui,sans-serif; }
+      .te-input:focus { outline:none; border-color:var(--warm); }
+      .te-photo { display:flex; gap:10px; align-items:center; padding:8px; border:1px solid var(--border-2); border-radius:9px; background:rgba(0,0,0,0.18); }
+      .te-thumb { width:64px; height:48px; flex:none; border-radius:6px; object-fit:cover; background:#000 50%/cover no-repeat; border:1px solid var(--border); }
+      .te-photo-side { flex:1; min-width:0; }
+      .te-photo-name { font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:6px; }
+      .te-replace { font-size:11px; font-family:'JetBrains Mono',monospace; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; border:1px solid var(--border-2); color:var(--ink); background:transparent; cursor:pointer; }
+      .te-replace:hover { border-color:var(--warm); color:var(--warm); }
+      .te-replace[disabled] { opacity:0.5; cursor:default; }
+      .te-actions { display:flex; align-items:center; gap:12px; padding:12px 16px; border-top:1px solid var(--border); background:var(--panel); }
+      .te-status { flex:1; font-size:12px; color:var(--muted); min-height:14px; }
+      .te-status.ok { color:#9bd17a; } .te-status.err { color:#e08a5a; }
+      .te-save { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:11px 16px; border-radius:999px; border:1px solid var(--warm); background:var(--warm); color:#14201b; cursor:pointer; white-space:nowrap; font-weight:600; }
+      .te-save[disabled] { opacity:0.45; cursor:default; background:transparent; color:var(--muted); border-color:var(--border-2); }
+      .te-right { flex:1; display:flex; flex-direction:column; min-width:0; }
+      .te-frame-bar { display:flex; align-items:center; gap:10px; padding:8px 14px; border-bottom:1px solid var(--border); font-size:11px; }
+      .te-frame-note { color:var(--muted); }
+      .te-spacer { flex:1; }
+      .te-open { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:6px 14px; border-radius:999px; border:1px solid var(--border-2); color:var(--ink); white-space:nowrap; }
+      .te-open:hover { border-color:var(--warm); color:var(--warm); }
+      #teFrame { flex:1; width:100%; border:0; background:#0b1310; }
+      @media (max-width:900px){ .te{flex-direction:column; height:auto;} .te-left{width:auto;border-right:0;border-bottom:1px solid var(--border);} #teFrame{height:60vh;} }
+      /* publish result modal */
+      .te-modal { position:fixed; inset:0; z-index:2147483600; display:flex; align-items:center; justify-content:center; background:rgba(6,11,9,0.72); backdrop-filter:blur(3px); animation:teFade .18s ease; }
+      .te-modal[hidden] { display:none; }
+      @keyframes teFade { from{opacity:0} to{opacity:1} }
+      .te-modal-card { width:min(420px,92vw); background:var(--panel); border:1px solid var(--border-2); border-radius:18px; padding:30px 28px 24px; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.55); animation:tePop .22s cubic-bezier(.2,.9,.3,1.2); }
+      @keyframes tePop { from{transform:translateY(10px) scale(.96);opacity:0} to{transform:none;opacity:1} }
+      .te-modal-icon { width:60px; height:60px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; line-height:1; }
+      .te-modal.ok .te-modal-icon { background:rgba(123,191,106,0.16); color:#9bd17a; border:1px solid rgba(123,191,106,0.4); }
+      .te-modal.err .te-modal-icon { background:rgba(224,138,90,0.16); color:#e08a5a; border:1px solid rgba(224,138,90,0.4); }
+      .te-modal.wait .te-modal-icon { background:rgba(203,184,155,0.14); color:var(--warm); border:1px solid var(--border-2); font-size:24px; animation:teSpin 0.9s linear infinite; }
+      @keyframes teSpin { to{transform:rotate(360deg)} }
+      .te-modal-title { font-size:19px; font-weight:600; margin-bottom:7px; }
+      .te-modal-text { font-size:13.5px; line-height:1.55; color:var(--muted); margin-bottom:22px; }
+      .te-modal-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+      .te-modal-btn { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:11px 18px; border-radius:999px; border:1px solid var(--border-2); color:var(--ink); background:transparent; cursor:pointer; text-decoration:none; }
+      .te-modal-btn:hover { border-color:var(--warm); color:var(--warm); }
+      .te-modal-btn.primary { background:var(--warm); color:#14201b; border-color:var(--warm); font-weight:600; }
+    </style>
+    <div class="te">
+      <div class="te-left">
+        <div class="te-bar">
+          <span class="te-hint">Edit text in the fields — the preview on the right updates instantly. Replace a photo with the "Replace" button. When done, use the single "Save &amp; publish" button: edits go straight to the live site.</span>
+        </div>
+        <div class="te-list" id="teList"><div class="te-loading">Loading site blocks…</div></div>
+        <div class="te-actions">
+          <span class="te-status" id="teStatus"></span>
+          <button class="te-save" id="teSave" disabled>💾 Save &amp; publish</button>
+        </div>
+      </div>
+      <div class="te-right">
+        <div class="te-frame-bar"><b>Preview</b><span class="te-frame-note">updates live</span><span class="te-spacer"></span><a class="te-open" href="/" target="_blank" rel="noopener">Open site ↗</a></div>
+        <iframe id="teFrame" title="Site preview"></iframe>
+      </div>
+    </div>
+
+    <!-- publish result modal -->
+    <div class="te-modal" id="teModal" hidden>
+      <div class="te-modal-card" id="teModalCard">
+        <div class="te-modal-icon" id="teModalIcon">✓</div>
+        <div class="te-modal-title" id="teModalTitle">Published</div>
+        <div class="te-modal-text" id="teModalText"></div>
+        <div class="te-modal-actions" id="teModalActions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAM & PRICING (structured editor) ============ -->
+  <section class="panel" id="panel-program">
+    <style>
+      #panel-program .pg-hint { font-size:13px; line-height:1.55; color:var(--muted); max-width:760px; margin:4px 0 22px; }
+      #panel-program .pg-block { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:18px; }
+      #panel-program .pg-block > h3 { font-size:15px; font-weight:600; margin:0 0 4px; }
+      #panel-program .pg-block > .pg-sub { font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5; }
+      #panel-program .pg-card { border:1px solid var(--border-2); border-radius:11px; padding:14px 15px; margin-bottom:12px; background:rgba(0,0,0,0.16); position:relative; }
+      #panel-program .pg-card-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+      #panel-program .pg-card-title { flex:1; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--warm); }
+      #panel-program .pg-row { display:flex; gap:12px; flex-wrap:wrap; }
+      #panel-program .pg-f { margin:0 0 10px; flex:1; min-width:180px; }
+      #panel-program .pg-f.narrow { flex:0 0 150px; min-width:120px; }
+      #panel-program .pg-label { font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+      #panel-program input.pg-in, #panel-program textarea.pg-in { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:8px; border:1px solid var(--border-2); background:rgba(0,0,0,0.2); color:var(--ink); font:13.5px/1.45 'Inter',system-ui,sans-serif; resize:vertical; }
+      #panel-program textarea.pg-in { min-height:60px; }
+      #panel-program input.pg-in:focus, #panel-program textarea.pg-in:focus { outline:none; border-color:var(--warm); }
+      #panel-program .pg-mini { display:flex; gap:8px; align-items:center; margin:6px 0; }
+      #panel-program .pg-mini input { flex:1; }
+      #panel-program .pg-iconbtn { flex:none; width:30px; height:30px; border-radius:7px; border:1px solid var(--border-2); background:transparent; color:var(--muted); cursor:pointer; font-size:14px; line-height:1; display:flex; align-items:center; justify-content:center; }
+      #panel-program .pg-iconbtn:hover { border-color:var(--warm); color:var(--warm); }
+      #panel-program .pg-iconbtn.danger:hover { border-color:#e08a5a; color:#e08a5a; }
+      #panel-program .pg-add { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase; padding:8px 14px; border-radius:999px; border:1px dashed var(--border-2); color:var(--ink); background:transparent; cursor:pointer; margin-top:4px; }
+      #panel-program .pg-add:hover { border-color:var(--warm); color:var(--warm); }
+      #panel-program .pg-subhead { font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); margin:14px 0 6px; }
+      #panel-program label.pg-check { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer; }
+      #panel-program .pg-bar { position:sticky; bottom:0; display:flex; align-items:center; gap:14px; padding:14px 0 4px; margin-top:6px; background:linear-gradient(transparent, var(--bg) 30%); }
+      #panel-program .pg-status { flex:1; font-size:12.5px; color:var(--muted); }
+      #panel-program .pg-status.ok { color:#9bd17a; } #panel-program .pg-status.err { color:#e08a5a; }
+      #panel-program .pg-save { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:12px 20px; border-radius:999px; border:1px solid var(--warm); background:var(--warm); color:#14201b; cursor:pointer; font-weight:600; white-space:nowrap; }
+      #panel-program .pg-save[disabled] { opacity:0.5; cursor:default; }
+      #panel-program .pg-reset { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase; padding:9px 14px; border-radius:999px; border:1px solid var(--border-2); color:var(--muted); background:transparent; cursor:pointer; }
+      #panel-program .pg-reset:hover { border-color:#e08a5a; color:#e08a5a; }
+    </style>
+    <p class="pg-hint">Here you edit the <b>pricing</b> and the <b>day-by-day program</b>. Change amounts, add or remove days and tariffs. The "Save &amp; publish" button pushes changes to the live site right away — no need to write to us.</p>
+    <div id="pgRoot"><div class="te-loading" style="color:var(--muted);font-size:13px;padding:24px 4px;">Loading…</div></div>
+    <div class="pg-bar">
+      <button class="pg-reset" id="pgReset" title="Reset everything to the site's original state">Reset to original</button>
+      <span class="pg-status" id="pgStatus"></span>
+      <button class="pg-save" id="pgSave" disabled>💾 Save &amp; publish</button>
+    </div>
+  </section>
+
+  <script src="/sitedata-defaults.js"></script>
+  <script>
+  window.ProgramEditor = (function () {
+    "use strict";
+    var API = "/api/sitedata";
+    var data = null, dirty = false, saving = false, inited = false;
+
+    function $(id) { return document.getElementById(id); }
+    function clone(x) { return JSON.parse(JSON.stringify(x)); }
+    function defaults() { return clone(window.TSS_SITEDATA_DEFAULTS || { prices:{breakdown:[],totalLabel:"",totalNote:"",totalVal:""}, tariffs:[], days:[], hours:[] }); }
+    function arr(x) { return Array.isArray(x) ? x : []; }
+
+    function markDirty() { dirty = true; var b = $("pgSave"); if (b) b.disabled = false; setStatus(""); }
+    function setStatus(msg, cls) { var s = $("pgStatus"); if (!s) return; s.textContent = msg || ""; s.className = "pg-status" + (cls ? " " + cls : ""); }
+
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function iconBtn(sym, cls, onClick, title) {
+      var b = el("button", "pg-iconbtn" + (cls ? " " + cls : ""), sym); if (title) b.title = title;
+      b.type = "button"; b.addEventListener("click", onClick); return b;
+    }
+
+    // input field bound to obj[key]
+    function field(label, obj, key, opts) {
+      opts = opts || {};
+      var f = el("div", "pg-f" + (opts.narrow ? " narrow" : ""));
+      f.appendChild(el("div", "pg-label", label));
+      var input = opts.area ? el("textarea", "pg-in") : el("input", "pg-in");
+      if (!opts.area) input.type = "text";
+      input.value = obj[key] == null ? "" : obj[key];
+      input.addEventListener("input", function () { obj[key] = input.value; markDirty(); });
+      f.appendChild(input);
+      return f;
+    }
+
+    // list editor for an array of strings (obj[key])
+    function listEditor(obj, key, addLabel, placeholder) {
+      var wrap = el("div");
+      var box = el("div");
+      function rowFor(i) {
+        var row = el("div", "pg-mini");
+        var inp = el("input", "pg-in"); inp.type = "text"; inp.value = obj[key][i]; if (placeholder) inp.placeholder = placeholder;
+        inp.addEventListener("input", function () { obj[key][i] = inp.value; markDirty(); });
+        row.appendChild(inp);
+        row.appendChild(iconBtn("↑", "", function () { if (i > 0) { var a = obj[key]; var t = a[i-1]; a[i-1] = a[i]; a[i] = t; markDirty(); rebuild(); } }, "Move up"));
+        row.appendChild(iconBtn("↓", "", function () { var a = obj[key]; if (i < a.length-1) { var t = a[i+1]; a[i+1] = a[i]; a[i] = t; markDirty(); rebuild(); } }, "Move down"));
+        row.appendChild(iconBtn("✕", "danger", function () { obj[key].splice(i, 1); markDirty(); rebuild(); }, "Delete"));
+        return row;
+      }
+      function rebuild() { box.innerHTML = ""; obj[key] = arr(obj[key]); obj[key].forEach(function (_, i) { box.appendChild(rowFor(i)); }); }
+      rebuild();
+      var add = el("button", "pg-add", "+ " + addLabel); add.type = "button";
+      add.addEventListener("click", function () { obj[key] = arr(obj[key]); obj[key].push(""); markDirty(); rebuild(); });
+      wrap.appendChild(box); wrap.appendChild(add);
+      return wrap;
+    }
+
+    // array-item card with move-up/move-down/delete buttons
+    function cardShell(title, list, i, render) {
+      var card = el("div", "pg-card");
+      var head = el("div", "pg-card-head");
+      head.appendChild(el("div", "pg-card-title", title));
+      head.appendChild(iconBtn("↑", "", function () { if (i > 0) { var t = list[i-1]; list[i-1] = list[i]; list[i] = t; markDirty(); render(); } }, "Move up"));
+      head.appendChild(iconBtn("↓", "", function () { if (i < list.length-1) { var t = list[i+1]; list[i+1] = list[i]; list[i] = t; markDirty(); render(); } }, "Move down"));
+      head.appendChild(iconBtn("✕", "danger", function () { if (confirm("Delete this block?")) { list.splice(i, 1); markDirty(); render(); } }, "Delete"));
+      card.appendChild(head);
+      return card;
+    }
+
+    function blockEl(title, sub) {
+      var b = el("div", "pg-block");
+      b.appendChild(el("h3", null, title));
+      if (sub) b.appendChild(el("p", "pg-sub", sub));
+      return b;
+    }
+    function rowOf(a, b) { var r = el("div", "pg-row"); if (a) r.appendChild(a); if (b) r.appendChild(b); return r; }
+
+    /* ---------- PRICING section ---------- */
+    function renderPrices(root) {
+      var p = data.prices = data.prices || { breakdown: [], totalLabel: "", totalNote: "", totalVal: "" };
+      var b = blockEl("Cost (breakdown)", "These rows are shown in the \"Cost\" section on the site. A \"soft row\" is muted (flight, extra services).");
+      var listWrap = el("div");
+      function render() {
+        listWrap.innerHTML = "";
+        p.breakdown = arr(p.breakdown);
+        p.breakdown.forEach(function (r, i) {
+          var card = cardShell("Row " + (i + 1), p.breakdown, i, render);
+          card.appendChild(rowOf(field("Label", r, "label"), field("Amount / value", r, "val", { narrow: true })));
+          card.appendChild(field("Caption (small)", r, "sub"));
+          var chk = el("label", "pg-check");
+          var cb = el("input"); cb.type = "checkbox"; cb.checked = !!r.soft;
+          cb.addEventListener("change", function () { r.soft = cb.checked; markDirty(); });
+          chk.appendChild(cb); chk.appendChild(document.createTextNode("Soft row (muted)"));
+          card.appendChild(chk);
+          listWrap.appendChild(card);
+        });
+      }
+      render();
+      b.appendChild(listWrap);
+      var add = el("button", "pg-add", "+ Add row"); add.type = "button";
+      add.addEventListener("click", function () { p.breakdown.push({ label: "New row", sub: "", val: "", soft: false }); markDirty(); render(); });
+      b.appendChild(add);
+      b.appendChild(el("div", "pg-subhead", "Total row"));
+      b.appendChild(rowOf(field("Total label", p, "totalLabel"), field("Total amount", p, "totalVal", { narrow: true })));
+      b.appendChild(field("Total note", p, "totalNote"));
+      root.appendChild(b);
+    }
+
+    /* ---------- TARIFFS section ---------- */
+    function renderTariffs(root) {
+      data.tariffs = arr(data.tariffs);
+      var b = blockEl("Tariffs (\"What's included\" cards)", "Cards with a price and a list of what's included.");
+      var listWrap = el("div");
+      function render() {
+        listWrap.innerHTML = "";
+        data.tariffs.forEach(function (t, i) {
+          var card = cardShell(t.type || ("Tariff " + (i + 1)), data.tariffs, i, render);
+          card.appendChild(field("Tariff name", t, "type"));
+          card.appendChild(rowOf(field("Price", t, "price", { narrow: true }), field("Currency/symbol", t, "cur", { narrow: true })));
+          card.appendChild(field("Note (under the price)", t, "note"));
+          card.appendChild(field("List heading", t, "incLabel"));
+          card.appendChild(el("div", "pg-subhead", "What's included"));
+          card.appendChild(listEditor(t, "list", "Add item"));
+          listWrap.appendChild(card);
+        });
+      }
+      render();
+      b.appendChild(listWrap);
+      var add = el("button", "pg-add", "+ Add tariff"); add.type = "button";
+      add.addEventListener("click", function () { data.tariffs.push({ type: "New tariff", price: "", cur: "$", note: "", incLabel: "Included in the price", list: [] }); markDirty(); render(); });
+      b.appendChild(add);
+      root.appendChild(b);
+    }
+
+    /* ---------- PROGRAM section (day cards) ---------- */
+    function renderDays(root) {
+      data.days = arr(data.days);
+      var b = blockEl("Day-by-day program (cards)", "Large day cards in the program section. A tag is a short label chip.");
+      var listWrap = el("div");
+      function render() {
+        listWrap.innerHTML = "";
+        data.days.forEach(function (d, i) {
+          var card = cardShell(d.title || ("Day " + (i + 1)), data.days, i, render);
+          card.appendChild(rowOf(field("Heading (Day 1)", d, "title", { narrow: true }), field("Date / caption on top", d, "date")));
+          card.appendChild(field("Subheading", d, "sub"));
+          card.appendChild(field("Description", d, "desc", { area: true }));
+          card.appendChild(field("Photo (path, e.g. ./assets/day2.jpg)", d, "photo"));
+          card.appendChild(el("div", "pg-subhead", "Tags"));
+          card.appendChild(listEditor(d, "tags", "Add tag"));
+          listWrap.appendChild(card);
+        });
+      }
+      render();
+      b.appendChild(listWrap);
+      var add = el("button", "pg-add", "+ Add day"); add.type = "button";
+      add.addEventListener("click", function () { data.days.push({ date: "", title: "Day " + (data.days.length + 1), sub: "", desc: "", tags: [], photo: "" }); markDirty(); render(); });
+      b.appendChild(add);
+      root.appendChild(b);
+    }
+
+    /* ---------- HOURLY section ---------- */
+    function renderHours(root) {
+      data.hours = arr(data.hours);
+      var b = blockEl("Hour-by-hour program (\"Full program\")", "A collapsible block with the schedule. Times can be bold: <b>9:00</b>.");
+      var listWrap = el("div");
+      function render() {
+        listWrap.innerHTML = "";
+        data.hours.forEach(function (h, i) {
+          var card = cardShell(h.head || ("Day " + (i + 1)), data.hours, i, render);
+          card.appendChild(rowOf(field("Heading (Day 1 · July 18)", h, "head"), field("Caption on the right", h, "sub", { narrow: true })));
+          card.appendChild(el("div", "pg-subhead", "Schedule items"));
+          card.appendChild(listEditor(h, "items", "Add item", "e.g. <b>9:00</b> · training"));
+          listWrap.appendChild(card);
+        });
+      }
+      render();
+      b.appendChild(listWrap);
+      var add = el("button", "pg-add", "+ Add day"); add.type = "button";
+      add.addEventListener("click", function () { data.hours.push({ head: "", sub: "", items: [] }); markDirty(); render(); });
+      b.appendChild(add);
+      root.appendChild(b);
+    }
+
+    function renderAll() {
+      var root = $("pgRoot");
+      root.innerHTML = "";
+      renderPrices(root);
+      renderTariffs(root);
+      renderDays(root);
+      renderHours(root);
+    }
+
+    function save() {
+      if (saving || !dirty) return;
+      saving = true; $("pgSave").disabled = true; setStatus("Saving and publishing…");
+      fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          saving = false;
+          if (res.ok) { dirty = false; $("pgSave").disabled = true; setStatus("Published. Refresh the site tab to see the changes.", "ok"); }
+          else { $("pgSave").disabled = false; setStatus(res.j && res.j.error === "forbidden" ? "No access — refresh the page and sign in again." : "Save failed.", "err"); }
+        })
+        .catch(function () { saving = false; $("pgSave").disabled = false; setStatus("Network unavailable, please try again.", "err"); });
+    }
+
+    function resetToDefaults() {
+      if (!confirm("Reset the program and pricing to the site's original state? Unsaved edits will be lost.")) return;
+      data = defaults(); markDirty(); renderAll();
+      setStatus("Original values restored. Click \"Save\" to publish.", "ok");
+    }
+
+    function load() {
+      setStatus("");
+      fetch(API, { cache: "no-store", credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (saved) {
+          var d = defaults();
+          data = {
+            prices: (saved && saved.prices) || d.prices,
+            tariffs: (saved && arr(saved.tariffs).length) ? saved.tariffs : d.tariffs,
+            days: (saved && arr(saved.days).length) ? saved.days : d.days,
+            hours: (saved && arr(saved.hours).length) ? saved.hours : d.hours,
+          };
+          dirty = false; $("pgSave").disabled = true;
+          renderAll();
+        })
+        .catch(function () { data = defaults(); renderAll(); setStatus("Couldn't load saved data — showing original values.", "err"); });
+    }
+
+    function init() {
+      if (!inited) {
+        inited = true;
+        $("pgSave").addEventListener("click", save);
+        $("pgReset").addEventListener("click", resetToDefaults);
+      }
+      load();
+    }
+    return { init: init };
+  })();
+  </script>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ============ TEXT & PHOTO EDITOR (Content tab) ============ -->
+  <script>
+  window.TextEditor = (function () {
+    var frame, listEl, saveBtn, statusEl;
+    var started = false, built = false, dirty = false, saving = false;
+    var fields = {};   // key -> { type, set(val) } for re-applying
+    var debounceTimers = {};
+
+    function el(tag, cls, txt) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (txt != null) e.textContent = txt;
+      return e;
+    }
+    function post(msg) { try { frame.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+    function setStatus(t, kind) {
+      statusEl.textContent = t || "";
+      statusEl.className = "te-status" + (kind ? " " + kind : "");
+    }
+    function markDirty() {
+      dirty = true;
+      saveBtn.disabled = false;
+      setStatus("You have unsaved edits");
+    }
+    function autosize(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+
+    // ---- build the list from the received index ----
+    function build(blocks) {
+      listEl.innerHTML = "";
+      fields = {};
+      var bySection = [];
+      var idx = {};
+      blocks.forEach(function (b) {
+        if (!(b.section in idx)) { idx[b.section] = bySection.length; bySection.push({ name: b.section, items: [] }); }
+        bySection[idx[b.section]].items.push(b);
+      });
+
+      bySection.forEach(function (sec) {
+        var box = el("div", "te-sec");
+        box.appendChild(el("div", "te-sec-title", sec.name));
+        sec.items.forEach(function (b) {
+          var field = el("div", "te-field");
+          field.appendChild(el("div", "te-label", b.label));
+          if (b.type === "text") field.appendChild(buildText(b));
+          else field.appendChild(buildPhoto(b));
+          box.appendChild(field);
+        });
+        listEl.appendChild(box);
+      });
+    }
+
+    function buildText(b) {
+      var ta = el("textarea", "te-input");
+      ta.value = b.value || "";
+      ta.rows = 1;
+      ta.addEventListener("focus", function () { post({ type: "cms:focus", key: b.key }); });
+      ta.addEventListener("input", function () {
+        autosize(ta);
+        clearTimeout(debounceTimers[b.key]);
+        debounceTimers[b.key] = setTimeout(function () {
+          post({ type: "cms:set", key: b.key, value: ta.value });
+        }, 140);
+        markDirty();
+      });
+      setTimeout(function () { autosize(ta); }, 0);
+      fields[b.key] = { type: "text", el: ta };
+      return ta;
+    }
+
+    function buildPhoto(b) {
+      var wrap = el("div", "te-photo");
+      var thumb = el("img", "te-thumb");
+      thumb.src = b.src; thumb.alt = "";
+      var side = el("div", "te-photo-side");
+      var name = el("div", "te-photo-name", (b.src || "").split("/").pop().split("?").pop().slice(0, 40) || "photo");
+      var btn = el("button", "te-replace", "Replace photo");
+      var file = el("input"); file.type = "file"; file.accept = "image/*"; file.style.display = "none";
+      btn.addEventListener("click", function () { if (!saving) file.click(); });
+      file.addEventListener("change", function () {
+        var f = file.files && file.files[0];
+        if (!f) return;
+        uploadPhoto(f, b, thumb, name, btn);
+        file.value = "";
+      });
+      side.appendChild(name); side.appendChild(btn);
+      wrap.appendChild(thumb); wrap.appendChild(side); wrap.appendChild(file);
+      fields[b.key] = { type: b.type, el: thumb };
+      return wrap;
+    }
+
+    // ---- photo upload: downscale on the client, send to /api/asset ----
+    function uploadPhoto(file, b, thumb, nameEl, btn) {
+      btn.disabled = true; btn.textContent = "Uploading…";
+      resizeImage(file).then(function (blob) {
+        return fetch("/api/asset", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": blob.type },
+          body: blob
+        });
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (!res.ok || !res.j.url) throw new Error(res.j && res.j.error || "upload");
+        thumb.src = res.j.url;
+        nameEl.textContent = "new photo uploaded";
+        post({ type: "cms:set", key: b.key, src: res.j.url });
+        markDirty();
+        btn.disabled = false; btn.textContent = "Replace photo";
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = "Replace photo";
+        setStatus("Couldn't upload the photo: " + (e.message || e), "err");
+      });
+    }
+
+    function resizeImage(file) {
+      // leave gifs alone (animation), keep small ones as-is; downscale large ones with canvas
+      if (file.type === "image/gif") return Promise.resolve(file);
+      var MAX = 2000;
+      return new Promise(function (resolve) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, MAX / Math.max(w, h));
+          if (scale >= 1 && file.size < 1500000) { URL.revokeObjectURL(url); return resolve(file); }
+          var cw = Math.round(w * scale), ch = Math.round(h * scale);
+          var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+          c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          var out = (file.type === "image/png" || file.type === "image/webp") ? file.type : "image/jpeg";
+          c.toBlob(function (blob) {
+            URL.revokeObjectURL(url);
+            resolve(blob && blob.size < file.size ? blob : file);
+          }, out, 0.85);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
+
+    // ---- publish result modal ----
+    var modal, modalIcon, modalTitle, modalText, modalActions;
+    function btn(label, cls, onClick) {
+      var b = el("button", "te-modal-btn" + (cls ? " " + cls : ""), label);
+      b.addEventListener("click", onClick);
+      return b;
+    }
+    function hideModal() { if (modal) modal.hidden = true; }
+    function showModal(state, opts) {
+      modal.className = "te-modal " + state;
+      modal.hidden = false;
+      modalIcon.textContent = state === "ok" ? "✓" : state === "err" ? "✕" : "↻";
+      modalTitle.textContent = opts.title || "";
+      modalText.textContent = opts.text || "";
+      modalActions.innerHTML = "";
+      (opts.actions || []).forEach(function (a) { modalActions.appendChild(a); });
+    }
+
+    // ---- save: ask the iframe to collect overrides, send to /api/content ----
+    function save() {
+      if (saving || !dirty) return;
+      saving = true; saveBtn.disabled = true;
+      setStatus("Saving and publishing…");
+      showModal("wait", { title: "Publishing…", text: "Saving edits and pushing them to the live site." });
+      post({ type: "cms:collect" });
+    }
+    function onPayload(data) {
+      fetch("/api/content", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        saving = false;
+        if (res.ok) {
+          dirty = false; saveBtn.disabled = true;
+          setStatus("Published", "ok");
+          var open = el("a", "te-modal-btn", "Open site ↗");
+          open.href = "/"; open.target = "_blank"; open.rel = "noopener";
+          showModal("ok", {
+            title: "Published",
+            text: "Edits are already on the live site. Refresh the site tab to see them.",
+            actions: [open, btn("Done", "primary", hideModal)]
+          });
+        } else {
+          saveBtn.disabled = false;
+          var forbidden = res.j && res.j.error === "forbidden";
+          showModal("err", {
+            title: "Couldn't publish",
+            text: forbidden
+              ? "Your session expired. Refresh the admin page (sign in again) and retry."
+              : "The server returned an error while saving. Your edits are still in the editor — try again.",
+            actions: forbidden
+              ? [btn("Refresh page", "primary", function () { location.reload(); })]
+              : [btn("Close", null, hideModal), btn("Try again", "primary", function () { hideModal(); saving = false; save(); })]
+          });
+          setStatus("Publish error", "err");
+        }
+      }).catch(function () {
+        saving = false; saveBtn.disabled = false;
+        showModal("err", {
+          title: "No connection",
+          text: "Couldn't reach the server. Check your internet — your edits are still in the editor.",
+          actions: [btn("Close", null, hideModal), btn("Try again", "primary", function () { hideModal(); saving = false; save(); })]
+        });
+        setStatus("Network unavailable", "err");
+      });
+    }
+
+    function onMessage(ev) {
+      var m = ev.data;
+      if (!m || typeof m !== "object") return;
+      if (m.type === "cms:index") {
+        if (!built) { build(m.blocks || []); built = true; setStatus(""); }
+      } else if (m.type === "cms:payload") {
+        onPayload(m.data || {});
+      }
+    }
+
+    function init() {
+      if (started) return;
+      started = true;
+      frame = document.getElementById("teFrame");
+      listEl = document.getElementById("teList");
+      saveBtn = document.getElementById("teSave");
+      statusEl = document.getElementById("teStatus");
+      modal = document.getElementById("teModal");
+      modalIcon = document.getElementById("teModalIcon");
+      modalTitle = document.getElementById("teModalTitle");
+      modalText = document.getElementById("teModalText");
+      modalActions = document.getElementById("teModalActions");
+      // close on backdrop click and Esc — only when not publishing
+      modal.addEventListener("click", function (e) { if (e.target === modal && !saving) hideModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden && !saving) hideModal(); });
+      saveBtn.addEventListener("click", save);
+      window.addEventListener("message", onMessage);
+      frame.addEventListener("load", function () {
+        // keep saying hello until the iframe sends its index
+        var tries = 0;
+        (function ping() {
+          if (built || tries > 40) return;
+          tries++; post({ type: "cms:hello" });
+          setTimeout(ping, 250);
+        })();
+      });
+      frame.setAttribute("src", "/?feed");
+    }
+
+    return { init: init };
+  })();
+  </script>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const pad = (n) => String(n).padStart(2, '0');
+    const fmtTs = (ts) => {
+      const d = new Date(ts);
+      const today = new Date();
+      const isToday = d.toDateString() === today.toDateString();
+      const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      if (isToday) return `today ${hm}`;
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${hm}`;
+    };
+    const isToday = (ts) => new Date(ts).toDateString() === new Date().toDateString();
+    const toast = (msg) => {
+      const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1600);
+    };
+
+    // ===== TABS =====
+    const TAB_TITLES = { leads: 'Leads', utm: 'UTM generator', analytics: 'Analytics', content: 'Content', program: 'Program & pricing' };
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+      $('#hTitle').textContent = TAB_TITLES[name] || '';
+      $('#hStats').innerHTML = '';
+      if (name === 'leads') renderLeadStats();
+      if (name === 'analytics' && !aLoaded) loadAnalytics();
+      if (name === 'content' && window.TextEditor) window.TextEditor.init();
+      if (name === 'program' && window.ProgramEditor) window.ProgramEditor.init();
+      try { history.replaceState(null, '', '#' + name); } catch {}
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    // ===== LEADS =====
+    let items = [];
+    async function loadLeads() {
+      const r = await fetch('/api/leads', { credentials: 'include' });
+      if (!r.ok) { toast('Error ' + r.status); return; }
+      const data = await r.json();
+      items = data.items || [];
+      renderLeads();
+    }
+    function applyFilters(list) {
+      const st = $('#filterStatus').value;
+      const src = $('#filterSource').value;
+      const tier = $('#filterTier').value;
+      const q = $('#search').value.trim().toLowerCase();
+      return list.filter((x) => {
+        const status = x.status || 'new';
+        if (st === 'active' && (status === 'done' || status === 'trash')) return false;
+        if (st === 'new' && status !== 'new') return false;
+        if (st === 'read' && status !== 'read') return false;
+        if (st === 'done' && status !== 'done') return false;
+        if (src && x.source !== src) return false;
+        if (tier && (x.tier || 'warm') !== tier) return false;
+        if (q) {
+          const a = x.attribution || {};
+          const blob = `${x.name} ${x.contact} ${x.message} ${x.channel} ${a.source || ''} ${a.campaign || ''} ${a.content || ''}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+    function renderLeadStats() {
+      const active = items.filter(x => x.status !== 'trash');
+      const hot = active.filter(x => x.tier === 'hot').length;
+      $('#hStats').innerHTML = `
+        <span>Total <b>${active.length}</b></span>
+        <span>New <b>${active.filter(x => (x.status || 'new') === 'new').length}</b></span>
+        <span style="color:#e07a5f">🔥 Hot <b>${hot}</b></span>
+        <span>Today <b>${items.filter(x => isToday(x.ts) && x.status !== 'trash').length}</b></span>
+      `;
+    }
+    function attrCell(a) {
+      if (!a || (!a.source && !a.campaign && !a.content)) return '<span style="color:var(--muted)">direct</span>';
+      const parts = [];
+      if (a.source) parts.push(`<b>${esc(a.source)}</b>`);
+      if (a.medium) parts.push(esc(a.medium));
+      const line2 = [a.campaign, a.content].filter(Boolean).map(esc).join(' · ');
+      return parts.join(' / ') + (line2 ? `<br>${line2}` : '');
+    }
+    function renderLeads() {
+      renderLeadStats();
+      const filtered = applyFilters(items);
+      const rowsEl = $('#rows'); const emptyEl = $('#empty');
+      if (!filtered.length) { rowsEl.innerHTML = ''; emptyEl.hidden = false; return; }
+      emptyEl.hidden = true;
+      rowsEl.innerHTML = filtered.map((x) => {
+        const status = x.status || 'new';
+        const srcBadge = x.source === 'hero-section' ? '<span class="badge hero">Hero</span>'
+                       : x.source === 'apply-section' ? '<span class="badge apply">Apply</span>'
+                       : `<span class="badge">${esc(x.source || '—')}</span>`;
+        const channel = x.channel ? `<span class="mono" style="color:var(--muted);font-size:11px"> · ${esc(x.channel)}</span>` : '';
+        const tier = x.tier || '';
+        const tierLabel = tier === 'hot' ? 'Hot' : tier === 'warm' ? 'Warm' : tier === 'cold' ? 'Cold' : '';
+        const reasons = (x.scoreReasons || []).join(', ');
+        const tierBadge = tier
+          ? `<span class="tier ${esc(tier)}" title="${esc(reasons)}">${tierLabel}<span class="tier-score">${x.score ?? ''}</span></span>`
+          : '';
+        return `
+          <tr class="${esc(status)}" data-id="${esc(x.id)}">
+            <td class="col-ts">${esc(fmtTs(x.ts))}</td>
+            <td class="col-source">${srcBadge}</td>
+            <td class="col-name">${esc(x.name || '—')}${tierBadge}</td>
+            <td class="col-contact"><span class="copyable" data-copy="${esc(x.contact)}">${esc(x.contact || '—')}</span>${channel}</td>
+            <td class="col-attr">${attrCell(x.attribution)}</td>
+            <td class="col-msg">${esc(x.message || '')}</td>
+            <td class="col-actions">
+              ${status === 'new' ? '<button class="act" data-act="read">Mark read</button>' : ''}
+              ${status !== 'done' ? '<button class="act" data-act="done">Close</button>' : '<button class="act" data-act="new">Reopen</button>'}
+              <button class="act danger" data-act="trash">Delete</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+    $('#rows').addEventListener('click', async (e) => {
+      const copy = e.target.closest('.copyable');
+      if (copy) {
+        try { await navigator.clipboard.writeText(copy.dataset.copy); toast('Copied'); } catch { toast('Copy failed'); }
+        return;
+      }
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      const id = row.dataset.id;
+      const act = btn.dataset.act;
+      if (act === 'trash' && !confirm('Delete this lead permanently?')) return;
+      btn.disabled = true;
+      try {
+        if (act === 'trash') {
+          await fetch('/api/leads?id=' + encodeURIComponent(id), { method: 'DELETE' });
+          items = items.filter((x) => x.id !== id);
+        } else {
+          await fetch('/api/leads?id=' + encodeURIComponent(id), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: act }),
+          });
+          const item = items.find((x) => x.id === id);
+          if (item) item.status = act;
+        }
+        renderLeads();
+      } catch (err) { toast('Error'); }
+    });
+    ['filterStatus', 'filterSource', 'filterTier'].forEach(id => $('#' + id).addEventListener('change', renderLeads));
+    $('#search').addEventListener('input', () => { clearTimeout($('#search')._t); $('#search')._t = setTimeout(renderLeads, 150); });
+    $('#refresh').addEventListener('click', loadLeads);
+    $('#exportCsv').addEventListener('click', () => {
+      const cols = ['ts', 'source', 'name', 'contact', 'channel', 'message', 'status', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+      const head = cols.join(',');
+      const body = applyFilters(items).map((x) => {
+        const a = x.attribution || {};
+        const row = {
+          ts: new Date(x.ts).toISOString(),
+          source: x.source || '', name: x.name || '', contact: x.contact || '',
+          channel: x.channel || '', message: x.message || '', status: x.status || 'new',
+          utm_source: a.source || '', utm_medium: a.medium || '',
+          utm_campaign: a.campaign || '', utm_content: a.content || '',
+        };
+        return cols.map(c => { let v = String(row[c] || '').replace(/"/g, '""'); return /[,"\n]/.test(v) ? `"${v}"` : v; }).join(',');
+      }).join('\n');
+      const blob = new Blob(['﻿' + head + '\n' + body], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tss-leads-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    // ===== UTM GENERATOR =====
+    const PRESETS = [
+      { name: 'TG channel (CPM/reach)', source: 'tg', medium: 'cpm' },
+      { name: 'TG channel (CPC/direct post)', source: 'tg', medium: 'cpc' },
+      { name: "Petya's personal channel", source: 'tg', medium: 'personal' },
+      { name: 'Partner coach', source: 'partner', medium: 'referral' },
+      { name: 'Instagram', source: 'instagram', medium: 'organic' },
+      { name: 'VK', source: 'vk', medium: 'cpm' },
+      { name: 'Email newsletter', source: 'email', medium: 'newsletter' },
+      { name: 'Yandex Direct', source: 'yandex', medium: 'cpc' },
+    ];
+    const presetsEl = $('#utmPresets');
+    presetsEl.innerHTML = PRESETS.map((p, i) => `<button class="preset" data-i="${i}">${esc(p.name)}</button>`).join('');
+    presetsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.preset'); if (!b) return;
+      const p = PRESETS[+b.dataset.i];
+      $('#uSource').value = p.source; $('#uMedium').value = p.medium;
+      document.querySelectorAll('#utmPresets .preset').forEach(x => x.classList.toggle('active', x === b));
+      buildUrl();
+    });
+
+    function buildUrl() {
+      const u = new URL('https://tenniscamp.social/');
+      const fields = { utm_source: 'uSource', utm_medium: 'uMedium', utm_campaign: 'uCampaign', utm_content: 'uContent', utm_term: 'uTerm' };
+      for (const [k, id] of Object.entries(fields)) {
+        const v = $('#' + id).value.trim();
+        if (v) u.searchParams.set(k, v);
+      }
+      $('#outUrl').textContent = u.toString();
+    }
+    ['uSource', 'uMedium', 'uCampaign', 'uContent', 'uTerm'].forEach(id => $('#' + id).addEventListener('input', buildUrl));
+    $('#copySite').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('#outUrl').textContent);
+        const b = $('#copySite'); b.classList.add('copied'); b.textContent = 'Done';
+        setTimeout(() => { b.classList.remove('copied'); b.textContent = 'Copy'; }, 1400);
+      } catch { toast('Copy failed'); }
+    });
+    // Default: first preset
+    $('#uSource').value = PRESETS[0].source; $('#uMedium').value = PRESETS[0].medium;
+    presetsEl.firstElementChild.classList.add('active');
+    buildUrl();
+
+    // ===== ANALYTICS =====
+    let aLoaded = false;
+    async function loadAnalytics() {
+      const period = $('#period').value;
+      $('#aRefresh').textContent = '…';
+      const r = await fetch('/api/analytics?period=' + period, { credentials: 'include' });
+      $('#aRefresh').textContent = 'Refresh';
+      if (!r.ok) { toast('Error ' + r.status); return; }
+      const data = await r.json();
+      aLoaded = true;
+
+      const fmtDate = (ts) => { const d = new Date(ts); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
+      $('#aPeriodInfo').textContent = data.from ? `${fmtDate(data.from)} — ${fmtDate(data.to)} · events: ${data.eventsCount}` : `events: ${data.eventsCount}`;
+
+      const t = data.totals || {};
+      $('#hStats').innerHTML = `
+        <span>Visits <b>${t.visits || 0}</b></span>
+        <span>Unique <b>${t.uniqueVisitors || 0}</b></span>
+        <span>Leads <b>${t.leads || 0}</b></span>
+        <span>CR <b>${t.conversion == null ? '—' : t.conversion + '%'}</b></span>
+      `;
+      $('#aTotals').innerHTML = '';
+
+      // FUNNEL
+      const funnel = data.funnel || [];
+      const funnelBox = $('#funnelBox');
+      const funnelRows = $('#funnelRows');
+      const topUsers = funnel.length ? funnel[0].users : 0;
+      if (topUsers > 0) {
+        funnelBox.hidden = false;
+        funnelRows.innerHTML = funnel.map((s, i) => {
+          const wPct = topUsers > 0 ? (s.users / topUsers) * 100 : 0;
+          const isLead = s.key === 'lead';
+          const fromPrev = s.fromPrev;
+          let crClass = 'muted';
+          if (fromPrev != null) crClass = fromPrev >= 50 ? '' : (fromPrev >= 20 ? '' : 'weak');
+          return `
+            <div class="funnel-row">
+              <div class="funnel-label">${esc(s.label)}</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar ${isLead ? 'lead' : ''}" style="width:${wPct.toFixed(1)}%"></div></div>
+              <div class="funnel-users">${s.users}</div>
+              <div class="funnel-cr ${crClass}">${i === 0 ? '—' : (fromPrev == null ? '—' : fromPrev + '%')}</div>
+            </div>`;
+        }).join('');
+      } else {
+        funnelBox.hidden = true;
+      }
+
+      const rows = data.rows || [];
+      const aRowsEl = $('#aRows'); const aEmptyEl = $('#aEmpty');
+      if (!rows.length) { aRowsEl.innerHTML = ''; aEmptyEl.hidden = false; return; }
+      aEmptyEl.hidden = true;
+      aRowsEl.innerHTML = rows.map((r) => `
+        <tr>
+          <td><b>${esc(r.source || '(direct)')}</b></td>
+          <td>${esc(r.medium || '—')}</td>
+          <td>${esc(r.campaign || '—')}</td>
+          <td>${esc(r.content || '—')}</td>
+          <td class="col-num">${r.visits}</td>
+          <td class="col-num">${r.uniqueVisitors}</td>
+          <td class="col-num">${r.leads}</td>
+          <td class="col-pct">${r.conversion == null ? '—' : r.conversion + '%'}</td>
+        </tr>
+      `).join('');
+    }
+    $('#aRefresh').addEventListener('click', loadAnalytics);
+    $('#period').addEventListener('change', loadAnalytics);
+
+    // ===== INIT =====
+    loadLeads();
+    setInterval(() => { if ($('.tab.active').dataset.tab === 'leads') loadLeads(); }, 30000);
+    window.addEventListener('focus', () => { if ($('.tab.active').dataset.tab === 'leads') loadLeads(); });
+
+    // Hash → tab
+    const initialHash = (location.hash || '').replace('#', '');
+    if (['leads', 'utm', 'analytics', 'content'].includes(initialHash)) switchTab(initialHash);
+  </script>
+</body>
+</html>

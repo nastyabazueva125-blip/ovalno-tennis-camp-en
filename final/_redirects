@@ -1,0 +1,8 @@
+/api/content    /.netlify/functions/content     200
+/api/sitedata   /.netlify/functions/sitedata    200
+/api/asset      /.netlify/functions/assets      200
+/api/lead       /.netlify/functions/lead        200
+/api/leads      /.netlify/functions/leads       200
+/api/track      /.netlify/functions/track       200
+/api/analytics  /.netlify/functions/analytics   200
+/api/proof      /.netlify/functions/proof       200
